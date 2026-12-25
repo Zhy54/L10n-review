@@ -1,0 +1,32 @@
+{
+  "name": "l10n-review-tools",
+  "interface": {
+    "displayName": "L10n Review"
+  },
+  "plugins": [
+    {
+      "name": "l10n-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/l10n-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "l10n-review-duet",
+      "source": {
+        "source": "local",
+        "path": "./plugins/l10n-review-duet"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

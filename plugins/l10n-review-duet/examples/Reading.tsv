@@ -1,0 +1,8 @@
+分组	键	英文	简中原译	简中候选	繁中原译	繁中候选	依据
+书架	library.sort	Sort	排列	排序	排序		控制书架中项目的排列顺序。
+书架	library.open	Open library	打开图库	打开书库	開啟書庫		菜单入口和侧栏标题应对应。
+书架	library.title	Library	书库		書庫		
+书架	library.import	Import books		导入图书		匯入書籍	
+阅读	reader.direction	Reading direction	阅读方向		翻頁順序	閱讀方向	
+阅读	reader.reverse	Reverse order	反序	逆序	反序	反向排序	
+阅读	reader.resume	Continue reading	继续阅读		繼續閱讀		

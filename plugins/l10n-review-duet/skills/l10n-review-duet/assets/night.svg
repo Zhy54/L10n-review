@@ -1,0 +1,26 @@
+<svg class="scene" viewBox="0 0 510 138" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="dusk" x1="0" y1="1" x2=".5" y2="0"><stop stop-color="#ffd2ba"/><stop offset=".52" stop-color="#9394db"/><stop offset="1" stop-color="#373968"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#f3f4ff"/><stop offset=".6" stop-color="#f3f4ff" stop-opacity="0"/></linearGradient>
+<pattern id="light" width="11" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="3" height="6" fill="#fbe2c0"/></pattern>
+<path id="star" d="M0-5Q0 0 4 0 0 0 0 5 0 0-4 0 0 0 0-5" fill="#fffce7"/>
+</defs>
+<rect width="510" height="138" fill="url(#dusk)"/>
+<path fill="#fff5c9" d="M337 16a23 23 0 1 0 26 32 24 24 0 0 1-26-32"/>
+<use href="#star" x="308" y="21"/><use href="#star" x="368" y="37"/><use href="#star" x="435" y="16"/><use href="#star" x="232" y="35"/><use href="#star" x="479" y="42"/>
+<path stroke-linecap="round" stroke-width="2" stroke="#ffeccf" d="M383 20h.1M396 38h.1M453 26h.1M263 49h.1M285 28h.1M274 69h.1M317 65h.1M346 29h.1M407 21h.1M458 62h.1M494 14h.1M193 56h.1M202 12h.1M220 66h.1"/>
+<path fill="#ffe2e0" opacity=".33" d="M104 60l118-7 90 4ZM246 77l123-12 65 6ZM369 51l116-7 25 1Z"/>
+<path fill="#7774ae" d="M0 97Q138 86 201 94L305 78 376 89 510 62V138H0Z"/>
+<path fill="#514f89" d="M0 117h180v-9h12V85h20v19h38V93h12v16h12V91h17v10h11V83h19v16h11V75h12v21h30V78h13V68h19v20h29V74h31V54h9v11h22V38h15v100H0"/>
+<path fill="url(#light)" d="M257 96h6v13h-6zM305 88h12v12h-12zM334 81h8v21h-8zM443 76h17v17h-17z"/>
+<g fill="#303059">
+ <path d="M360 133V84h30v-39l-4-1 18-27 19 27-4 1v44h23v44z"/>
+ <path d="M404 27V6" stroke="#303059" stroke-width="2"/>
+ <path d="M353 87l18-19 18 19m28 3 22-19 17 19"/>
+ <circle cx="404" cy="60" r="11" fill="#ffdda7"/><path d="M404 51v9l-6 4" stroke="#45426a" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M394 75h20v27h-20zM366 88h11v14h-11zM426 93h7v10h-7z" fill="url(#light)"/>
+</g>
+<path fill="#262849" d="M0 127l248-12 22-13 15 12h40l21-10 37 11h56v-10l38-25 33 7v51H0"/>
+<path d="M281 119h25v16h-25zM334 117h13v8h-13zM456 93h34v27h-34z" fill="url(#light)"/>
+<rect width="510" height="138" fill="url(#mist)"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "l10n-review",
+  "version": "0.1.0",
+  "description": "把双语稿整理成可以逐章阅读的审阅项目。保留原稿和备选译文，按条目或版本回复已提交的批注，由审阅者决定最终译文。使用本机 Python 3.10 或更高版本和浏览器，审阅项目保存在稿件旁。",
+  "keywords": [
+    "localization",
+    "translation",
+    "review",
+    "L10n-译阅"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "L10n-译阅 · L10n Review",
+        "shortDescription": "按章节审阅双语稿，逐版讨论和确认",
+        "longDescription": "把双语稿整理成可以逐章阅读的审阅项目。保留原稿和备选译文，按条目或版本回复已提交的批注，由审阅者决定最终译文。使用本机 Python 3.10 或更高版本和浏览器，审阅项目保存在稿件旁。",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "用 L10n-译阅打开这份双语稿，保留目录、备选和原文顺序。",
+          "继续审阅已有项目，只回应已提交的批注，所有认可留给我。"
+        ],
+        "brandColor": "#533DE0",
+        "composerIcon": "./assets/book.png",
+        "logo": "./assets/book.png"
+      },
+      "requires_local_executor": true
+    }
+  },
+  "license": "Unlicense"
+}

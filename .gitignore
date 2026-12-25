@@ -1,0 +1,5 @@
+*.yiyue/
+*.duiye/
+__pycache__/
+*.pyc
+dist/

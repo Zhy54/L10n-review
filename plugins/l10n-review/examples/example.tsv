@@ -1,0 +1,10 @@
+key	section	summary	source	translation	alt1	tags	context
+home.open	打开文档	选文件，接着上次的位置阅读。	Open a document	打开文档	选择文档	按钮	欢迎页主按钮
+home.recent	打开文档		Continue reading	继续阅读	接着读	按钮	恢复上次位置
+home.empty	打开文档		No recent documents	没有最近打开的文档		空状态	首次使用
+view.font	阅读设置	调整字号与夜间外观。	Text size	文字大小	字号	标签	下拉菜单
+view.dark	阅读设置		Night mode	夜间模式	夜间阅读	开关	深色外观
+view.example	阅读设置		Page {page} of {total}	第 {page} 页，共 {total} 页		占位符	页脚
+notes.add	添加批注	区分私人草稿与已提交意见。	Add a note	添加批注	写下意见	按钮	针对当前选区
+notes.draft	添加批注		Only you can see this draft.	只有你能看到这份草稿。		隐私	草稿提示
+notes.send	添加批注		Share with reviewer	分享给审阅人		按钮	提交前确认

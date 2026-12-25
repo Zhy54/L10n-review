@@ -1,0 +1,10 @@
+key	section	summary	source	translation	alt1	tags	context
+home.open	Open a document	Choose a file and pick up where you left off.	Open a document	Ouvrir un document	Choisir un document	Button	Home screen
+home.recent	Open a document		Continue reading	Reprendre la lecture	Continuer à lire	Button	Resume at last position
+home.empty	Open a document		No recent documents	Aucun document récent		Empty state	First launch
+view.font	Reading settings	Adjust type size and night mode.	Text size	Taille du texte	Corps du texte	Label	Menu
+view.dark	Reading settings		Night mode	Mode nuit	Mode nocturne	Switch	Appearance
+view.example	Reading settings		Page {page} of {total}	Page {page} sur {total}		Placeholder	Footer
+notes.add	Notes	Keep drafts private until you share them.	Add a note	Ajouter une note	Annoter	Button	Selection
+notes.draft	Notes		Only you can see this draft.	Vous seul pouvez voir ce brouillon.		Privacy	Draft hint
+notes.send	Notes		Share with reviewer	Partager avec le réviseur		Button	Confirmation

@@ -1,0 +1,36 @@
+.previewBadge{white-space:normal;overflow-wrap:anywhere;max-width:45%}
+.peoplebar,.sourcePick,.yyform label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.peoplebar{padding:7px 14px;border-bottom:1px solid var(--line);flex:none}
+.peoplebar label{min-width:0;flex:1;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sourcePick{margin:8px;white-space:nowrap}
+.peoplebar select,.sourcePick select,.yyform select,.yyform input{flex:1;min-width:0;max-width:100%;width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:7px;padding:6px}
+.yyform{display:grid;gap:12px;overflow-wrap:anywhere}
+.yyform input{margin:0}
+.opinionBtns{margin:6px 0}
+.opinionBtns button,.peoplebar button{padding:4px 9px;font-size:12px}
+.post small,.post strong{overflow-wrap:anywhere}
+.post small{color:var(--muted)}
+#side .sideTabs{gap:12px;padding-inline:14px}
+#side .sideTabs button{font-size:13px}
+#side .sideTabs button.icon{flex-shrink:0}
+#side .sideTabs em{padding:1px 4px}
+#side .sideTabs .grow{min-width:0}
+#side .sideTabs{overflow-x:auto}
+#side #posts{min-height:50px}
+#side .compose{overflow:auto}
+#side .scope select{min-width:0}
+
+#terms{min-height:0;overflow:auto;overflow-wrap:anywhere;padding:12px 18px;line-height:1.55}
+#terms button{font-size:13px;white-space:normal;padding:5px 8px;text-align:left}
+#terms small{display:block;color:var(--muted);font-size:12px;margin-block:5px}
+#terms .termCard,#terms .termExample{display:block;width:100%;border-bottom:1px solid var(--line);padding:9px 4px;word-break:break-word}
+#terms .termExample.active{background:var(--light);border-radius:8px}
+#terms .termLink{color:var(--violet);padding-left:0;word-break:break-word}
+#terms summary{cursor:pointer;color:var(--violet);margin:10px 0;font-weight:600}
+#terms select,.yyform textarea,#termSearch{padding:7px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+#termSearch{min-width:0;flex:1;margin:6px 0}
+#terms .termHead{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#terms .flex{flex-wrap:wrap}
+.yyform textarea{width:100%;resize:vertical}
+.original,.translated,.comparison p{user-select:text}
+.guest [data-a=approve]{opacity:.55;pointer-events:none}
