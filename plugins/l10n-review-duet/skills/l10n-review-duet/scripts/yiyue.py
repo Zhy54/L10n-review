@@ -93,7 +93,7 @@ def arguments(description, default=None, *, paired=False):
     ap=argparse.ArgumentParser(description=description, allow_abbrev=False)
     ap.add_argument('input',type=Path,nargs='?',default=default,help='UTF-8 source file or project folder')
     ap.add_argument('--prepare',action='store_true',help='Create or check the project without launching')
-    ap.add_argument('--no-browser',action='store_true',help='Serve on loopback without opening a browser')
+    ap.add_argument('--no-browser',action='store_true',help='Print a private link in your own terminal instead of opening the browser. Do not share it.')
     ap.add_argument('--set',action='extend',nargs='+',default=[],metavar='KEY=VALUE',help='Save preferences on an existing folder and exit')
     ap.add_argument('--lang',choices=['en','zh-CN','zh-TW'])
     if paired:
@@ -110,7 +110,7 @@ def arguments(description, default=None, *, paired=False):
 
 
 def main():
-    launch(arguments('L10n Review Duet 0.1.0 | bilingual .yiyue review'))
+    launch(arguments('L10n Review Duet 0.1.1 Beta 1 | bilingual .yiyue review'))
 
 
 def launch(args):
@@ -145,4 +145,4 @@ if __name__=='__main__':
     try:
         main()
     except (ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
-        sys.exit(f'L10n Review Duet 0.1.0 · {exc}')
+        sys.exit(f'L10n Review Duet 0.1.1 Beta 1 · {exc}')

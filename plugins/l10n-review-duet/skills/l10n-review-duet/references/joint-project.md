@@ -1,4 +1,4 @@
-# L10n-对页 · L10n Review Duet 0.1.0
+# L10n-对页 · L10n Review Duet 0.1.1 Beta 1
 
 Read `project.json` → `columns` in source, first translation, second translation order. The legacy ID suffixes `@zh-CN` and `@zh-TW` identify the first and second translation slots even for other languages. Use the stored labels to identify the actual languages. Without column metadata the default is English, Simplified Chinese and Traditional Chinese.
 

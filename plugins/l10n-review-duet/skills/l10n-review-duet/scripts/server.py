@@ -159,7 +159,15 @@ class Handler(BaseHTTPRequestHandler):
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
     host='127.0.0.1:'+str(server.server_port)
     url='http://'+host+'/'+token+'/'
-    print(url,flush=True)
-    if not args.no_browser:webbrowser.open(url)
+    if args.no_browser:
+        print(url, flush=True)
+    else:
+        try:
+            opened = webbrowser.open(url)
+        except (OSError, webbrowser.Error):
+            opened = False
+        if not opened:
+            raise SystemExit('Could not open a browser. Start the review locally in a desktop session.')
+        print('Review opened in your local browser. Press Ctrl+C to stop.', flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass

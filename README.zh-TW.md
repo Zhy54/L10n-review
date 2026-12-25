@@ -17,6 +17,24 @@
 
 助理設定對頁時，會依原文和兩種譯文的實際語言與地區設定欄名。聯審頁和匯出清單使用相同的名稱。例如，法文原稿搭配兩種西班牙文譯文時，可用 `--columns "fr=法文" "es-ES=西班牙文（西班牙）" "es-MX=西班牙文（墨西哥）"`。重新開啟專案或切換介面語言時，欄名都會保留。
 
+## 在 Codex 專案中安裝單一技能
+
+安裝 Git 和 Node.js 22.20 或更新版本後，在專案資料夾中依需求執行下方其中一個指令。每個指令會從 GitHub 目前的原始碼（0.1.1 Beta 1）安裝一個技能到 `.agents/skills/`。如需完整的 Codex 外掛程式、Windows 啟動器和範例，請下載上方的 0.1.0 正式版 ZIP。
+
+**[譯閱 · 一份譯文](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review -a codex -y
+~~~
+
+**[對頁 · 兩種譯文](https://www.skills.sh/zhy54/l10n-review/l10n-review-duet)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review-duet -a codex -y
+~~~
+
+執行 `npx skills add Zhy54/L10n-review --list` 可在安裝前查看兩個技能。
+
 ## 開始審閱
 
 需要 Python 3.10 以上版本、現代瀏覽器和可寫入的稿件資料夾。執行時只用 Python 標準函式庫。每個 ZIP 都包含三種介面語言，可依習慣選擇以下方式。

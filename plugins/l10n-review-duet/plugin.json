@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "l10n-review-duet",
-  "version": "0.1.0",
+  "version": "0.1.1-beta.1",
   "description": "逐条对照原文和两种译文，按实际语言或地区设置列名。分别修订和认可两侧译文，导出带有对应列名的审阅清单。需要本机 Python 3.10 或更高版本和浏览器。",
   "keywords": [
     "localization",

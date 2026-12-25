@@ -1,6 +1,6 @@
 {
   "name": "l10n-review",
-  "version": "0.1.0",
+  "version": "0.1.1-beta.1",
   "description": "把双语稿整理成可以逐章阅读的审阅项目。保留原稿和备选译文，按条目或版本回复已提交的批注，由审阅者决定最终译文。使用本机 Python 3.10 或更高版本和浏览器，审阅项目保存在稿件旁。",
   "keywords": [
     "localization",

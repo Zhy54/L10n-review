@@ -1,4 +1,4 @@
-# L10n Review Duet 0.1.0
+# L10n Review Duet 0.1.1 Beta 1
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 

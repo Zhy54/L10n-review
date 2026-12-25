@@ -17,6 +17,24 @@ Compare Simplified and Traditional Chinese, Spanish as used in Spain and Mexico,
 
 When setting up Duet, the assistant identifies the source and both translation languages, including regional variants. The review page and exported lists share the same labels. For example, use `--columns "fr=French" "es-ES=Spanish (Spain)" "es-MX=Spanish (Mexico)"`. Reopening a project keeps the labels, even if you change the interface language.
 
+## Install an Agent Skill for Codex
+
+With Git and Node.js 22.20+ installed, run the command for the skill you want from your project folder. Each command installs one skill from the current GitHub source (0.1.1 Beta 1) into `.agents/skills/`. The ZIPs above include the full 0.1.0 plugins, Windows launchers and samples.
+
+**[L10n Review · one translation](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review -a codex -y
+~~~
+
+**[L10n Review Duet · two translations](https://www.skills.sh/zhy54/l10n-review/l10n-review-duet)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review-duet -a codex -y
+~~~
+
+List both skills before installing with `npx skills add Zhy54/L10n-review --list`.
+
 ## Start a review
 
 You need Python 3.10 or newer, a modern browser and a writable folder. The Python runtime uses only the standard library. Each ZIP supports all three interfaces and all three ways to start.

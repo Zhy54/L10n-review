@@ -1,4 +1,4 @@
-"""L10n Review Duet 0.1.0. Only creates new projects beside an input."""
+"""L10n Review Duet 0.1.1 Beta 1. Only creates new projects beside an input."""
 from pathlib import Path
 import csv, hashlib, io, json, os, re, runpy, sys, tempfile
 SCRIPTS=Path(__file__).resolve().parent
@@ -6,7 +6,7 @@ ROOT=SCRIPTS.parents[1]
 sys.path.insert(0,str(SCRIPTS))
 import yiyue
 from reply import object_fields, load_project
-VERSION='0.1.0'
+VERSION='0.1.1-beta.1'
 LANG=('zh-CN','zh-TW')
 
 def column_spec(values):
@@ -194,7 +194,7 @@ def read_table(src,columns=None):
 
 def main():
     example=ROOT/'examples/Reading.tsv'
-    args=yiyue.arguments('L10n Review Duet 0.1.0 | paired .duiye or bilingual .yiyue review',
+    args=yiyue.arguments('L10n Review Duet 0.1.1 Beta 1 | paired .duiye or bilingual .yiyue review',
                          example if example.is_file() and (ROOT/'duiye.py').is_file() else None,paired=True)
     columns=column_spec(args.columns)
     src=args.input.absolute().resolve()
@@ -229,4 +229,4 @@ def main():
 
 if __name__=='__main__':
     try:main()
-    except (ValueError,KeyError,TypeError,OSError,csv.Error) as e:sys.exit(f'L10n Review Duet 0.1.0 · {e}')
+    except (ValueError,KeyError,TypeError,OSError,csv.Error) as e:sys.exit(f'L10n Review Duet 0.1.1 Beta 1 · {e}')

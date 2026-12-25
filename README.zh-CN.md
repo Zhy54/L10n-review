@@ -17,6 +17,24 @@
 
 助手部署对页时，会根据原文和两种译文的实际语种、地区设置列名。联审页和导出清单使用相同的名称。例如，法语原文配两种西班牙语译文时，可用 `--columns "fr=法语" "es-ES=西班牙语（西班牙）" "es-MX=西班牙语（墨西哥）"`。续阅和切换界面语言时保留列名。
 
+## 在 Codex 项目中安装单个技能
+
+安装 Git 和 Node.js 22.20 或更高版本后，在项目目录中按需运行下面的一条命令。每条命令从 GitHub 当前源码（0.1.1 Beta 1）安装一个技能到 `.agents/skills/`。如需完整的 Codex 插件、Windows 启动器和示例，请下载上方的 0.1.0 正式版 ZIP。
+
+**[译阅 · 一份译文](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review -a codex -y
+~~~
+
+**[对页 · 两种译文](https://www.skills.sh/zhy54/l10n-review/l10n-review-duet)**
+
+~~~sh
+npx skills add Zhy54/L10n-review --skill l10n-review-duet -a codex -y
+~~~
+
+运行 `npx skills add Zhy54/L10n-review --list` 可在安装前查看两个技能。
+
 ## 开始审阅
 
 需要 Python 3.10 或更高版本、现代浏览器和可写的稿件目录。运行时只用 Python 标准库。每个 ZIP 都含三种界面语言，任选一种方式打开即可。
