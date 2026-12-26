@@ -4,12 +4,20 @@
 
 按章節讀譯稿，遇到難以取捨的句子，可以並排比較幾種譯法，針對某個版本留言，再認可想保留的版本。兩套工具都在本機瀏覽器執行，也可以請程式設計助理整理稿件、回覆批註。
 
+## 提交本輪意見並確認任務
+
+在側欄開啟「本輪任務」，按「提交本輪」封存本人的意見，即可繼續審閱。請助理整理指定輪次，直接回覆討論，只將需要操作的內容列為候選任務。重新整理面板後可編輯、拆分、合併或暫緩，勾選確認後再請助理領取執行。網頁服務不會自行呼叫 AI 或執行留言。
+
+按「提交並結束服務」或關閉服務視窗。服務收到關閉通知時，會將已儲存的本人意見按輪封存至 user-review/，附 SHA-256 校驗檔。之後可請助理離線整理，重新開啟專案再確認執行。只關閉瀏覽器分頁不會結束服務。每次啟動和提交都會建立新的 UTC 時間戳記檔。選擇「僅存為討論」時，allowTaskExtraction 維持為 false。強制結束後未封存的意見須手動複核。校驗相符不代表已確認作者身分。
+
+重新啟動後請逐一複核隔離的意見，再選擇僅還原討論或納入本輪。未執行的任務需要重新授權，執行中斷的任務請先核實結果。本版採用新的專案格式。請使用原稿副本建立新專案，既有專案請保留在原版本中使用。
+
 ## 選擇下載項目
 
 | 手上的材料 | 在 Releases 選擇 | 試讀 |
 |---|---|---|
-| 一份原文和一份譯文，語言不限 | **L10n-譯閱** · [l10n-review-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-0.1.0.zip) | [英法雙語稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| 三語聯合對照，一份原文、兩種譯文 | **L10n-對頁** · [l10n-review-duet-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-duet-0.1.0.zip) | [簡繁聯審表](plugins/l10n-review-duet/examples/Reading.tsv) |
+| 一份原文和一份譯文，語言不限 | **L10n-譯閱** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [英法雙語稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| 三語聯合對照，一份原文、兩種譯文 | **L10n-對頁** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [簡繁聯審表](plugins/l10n-review-duet/examples/Reading.tsv) |
 
 **對頁支援三語聯合對照**，將一份原文和兩種譯文並排顯示。你可以在同一頁編輯兩種譯文，分別認可，也可以為兩側留下共同意見。
 
@@ -19,7 +27,7 @@
 
 ## 在 Codex 專案中安裝單一技能
 
-安裝 Git 和 Node.js 22.20 或更新版本後，在專案資料夾中依需求執行下方其中一個指令。每個指令會從 GitHub 目前的原始碼（0.1.1 Beta 1）安裝一個技能到 `.agents/skills/`。如需完整的 Codex 外掛程式、Windows 啟動器和範例，請下載上方的 0.1.0 正式版 ZIP。
+安裝 Git 和 Node.js 22.20 或更新版本後，在專案資料夾中依需求執行下方其中一個指令。每個指令會從 GitHub 目前的原始碼（0.1.1）安裝一個技能到 `.agents/skills/`。如需完整的 Codex 外掛程式、Windows 啟動器和範例，請下載上方的 0.1.1 正式版 ZIP。
 
 **[譯閱 · 一份譯文](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
 

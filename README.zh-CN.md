@@ -4,12 +4,20 @@
 
 把译稿按章节读下去，遇到拿不准的句子，可以并排比较几种译法，给其中一版留意见，最后认可想保留的那一版。两个工具都在本机浏览器中运行，也可以让编程助手整理来稿、回应批注。
 
+## 提交本轮意见并确认任务
+
+在侧栏打开「本轮任务」，点击「提交本轮」封存本人意见，随后可继续审阅。请助手整理指定轮次，直接回应讨论，只把需要操作的内容列为候选任务。刷新面板后可编辑、拆分、合并或暂缓，勾选后确认，再让助手领取执行。网页服务不会自行调用 AI 或执行评论。
+
+点击「提交并退出服务」或关闭服务窗口。服务收到关闭通知时，已保存的本人意见会按轮封存到 user-review/，附 SHA-256 校验文件。之后可请助手离线整理，重新打开项目再确认执行。只关闭浏览器标签不会退出服务。每次启动和提交都会生成新的 UTC 时间戳文件。选择「仅存为讨论」时，allowTaskExtraction 保持为 false。强制结束留下的未封存意见须手动复核。校验一致不代表已确认作者身份。
+
+重启后请逐条复核隔离的意见，再选择仅恢复讨论或纳入本轮。未执行的任务需要重新授权，执行中断的任务请先核实结果。本版使用新的项目格式。请用原稿副本新建项目，已有项目留在原版本中使用。
+
 ## 下载哪一个
 
 | 手上的材料 | 在 Releases 中选择 | 试读 |
 |---|---|---|
-| 一份原文和一份译文，语种不限 | **L10n-译阅** · [l10n-review-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-0.1.0.zip) | [英法双语稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| 三语联合对比，一份原文、两种译文 | **L10n-对页** · [l10n-review-duet-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-duet-0.1.0.zip) | [简繁联审表](plugins/l10n-review-duet/examples/Reading.tsv) |
+| 一份原文和一份译文，语种不限 | **L10n-译阅** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [英法双语稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| 三语联合对比，一份原文、两种译文 | **L10n-对页** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [简繁联审表](plugins/l10n-review-duet/examples/Reading.tsv) |
 
 **对页支持三语联合对比**，把一份原文和两种译文并排显示。你可以在同一页编辑两种译文，分别认可，也可以给两侧留下共同意见。
 
@@ -19,7 +27,7 @@
 
 ## 在 Codex 项目中安装单个技能
 
-安装 Git 和 Node.js 22.20 或更高版本后，在项目目录中按需运行下面的一条命令。每条命令从 GitHub 当前源码（0.1.1 Beta 1）安装一个技能到 `.agents/skills/`。如需完整的 Codex 插件、Windows 启动器和示例，请下载上方的 0.1.0 正式版 ZIP。
+安装 Git 和 Node.js 22.20 或更高版本后，在项目目录中按需运行下面的一条命令。每条命令从 GitHub 当前源码（0.1.1）安装一个技能到 `.agents/skills/`。如需完整的 Codex 插件、Windows 启动器和示例，请下载上方的 0.1.1 正式版 ZIP。
 
 **[译阅 · 一份译文](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
 

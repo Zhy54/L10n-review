@@ -1,0 +1,14 @@
+#roundPanel{width:min(680px,94vw);max-height:87dvh;overflow:auto;color:var(--ink);background:var(--panel,#fff);line-height:1.55;font-size:14px}
+#roundPanel section{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+#roundPanel p,#roundPanel small{color:inherit;opacity:.78}
+#roundPanel textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;font:inherit;background:transparent;color:inherit;margin:10px 0;padding:10px;resize:vertical}
+#roundPanel input{accent-color:#6554ce}
+#roundPanel strong{font-size:21px}
+#roundPanel .rqLine{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#roundPanel summary{cursor:pointer;padding:10px 0}
+#roundPanel .rqText{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 10px}
+#roundPanel button,#rail [data-round],#dy [data-round]{background:#6652c519;color:inherit;border-radius:8px;font:inherit;cursor:pointer;padding:7px 12px;display:inline-flex;justify-content:center}
+#roundPanel button:hover,#rail [data-round]:hover,#dy [data-round]:hover{background:#8374cd38}
+#roundPanel button:is([data-round=confirm],[data-round=seal],[data-round=resume]){background:#5542bb;color:white}
+#rail [data-round],#dy [data-round]{flex:none;margin:6px 14px;font-size:14px}
+#dy [data-round]{background:#39896d24}

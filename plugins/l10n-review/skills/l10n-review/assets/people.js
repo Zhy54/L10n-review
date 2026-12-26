@@ -176,7 +176,7 @@ function changeSignal(r,a,target){
  })
 }
 function addComment(r,text,target){
- r.comments.push({by:owner()?ME:authorName(actor()),authorId:actor(),at:now(),target,text})
+ r.comments.push({...(owner()?{ownerRef:uuid()}:{}),by:owner()?ME:authorName(actor()),authorId:actor(),at:now(),target,text})
 }
 function personStamp(n){
  const id=authorOf(n),p=person(id)

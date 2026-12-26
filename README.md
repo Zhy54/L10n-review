@@ -4,12 +4,20 @@
 
 Read a translation in context, compare alternatives and leave a decision on the exact wording you want to keep. Both tools run locally in a browser. You can ask a coding assistant to prepare the manuscript or respond to a comment.
 
+## Submit review rounds and confirm tasks
+
+Open **Round tasks** in the sidebar and select **Submit round** to seal your comments and keep reviewing. Ask your assistant to review that round, answer discussion and propose actions. Refresh the panel, edit or combine proposals, select the ones to run and confirm. Ask the assistant to pick up the confirmed tasks. The local server does not run an AI or execute comments.
+
+Use **Submit and stop server** or close the server window. When the service receives the close event, it seals saved comments in user-review/ with a SHA-256 checksum. Your assistant can review and propose tasks offline. Reopen the project to confirm. Closing a browser tab alone leaves the server running. Each start and submission opens a new UTC timestamp file. Discussion only keeps allowTaskExtraction false. A forced stop leaves an unsealed file for manual review. A matching checksum does not prove authorship.
+
+After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. This version requires a new project. Import a separate copy of the manuscript and keep existing projects with their original tool.
+
 ## Choose a download
 
 | Your material | Download from Releases | Try it |
 |---|---|---|
-| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-0.1.0.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.0.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.0/l10n-review-duet-0.1.0.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
+| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
 
 **Duet offers a three-way comparison** of one source text and two translations side by side. Edit both translations on the same page, approve each independently and leave notes that apply to both.
 
@@ -19,7 +27,7 @@ When setting up Duet, the assistant identifies the source and both translation l
 
 ## Install an Agent Skill for Codex
 
-With Git and Node.js 22.20+ installed, run the command for the skill you want from your project folder. Each command installs one skill from the current GitHub source (0.1.1 Beta 1) into `.agents/skills/`. The ZIPs above include the full 0.1.0 plugins, Windows launchers and samples.
+With Git and Node.js 22.20+ installed, run the command for the skill you want from your project folder. Each command installs one skill from the current GitHub source (0.1.1) into `.agents/skills/`. The ZIPs above include the full 0.1.1 plugins, Windows launchers and samples.
 
 **[L10n Review · one translation](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
 

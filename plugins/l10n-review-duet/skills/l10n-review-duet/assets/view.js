@@ -49,7 +49,7 @@ window.addEventListener('storage',e=>{
 function toast(msg,t=2400){clearTimeout(popTimer);$('toast').textContent=msg;$('toast').classList.add('on');popTimer=setTimeout(()=>$('toast').classList.remove('on'),t)}
 async function load(i){
  resetTerms();state.current=i;v=state.projects[i];doc=v.doc;rows=doc.rows
- document.title='__REVIEW_TITLE__ 0.1.1 Beta 1 · '+doc.name+' · '+labelName(doc.title)
+ document.title='__REVIEW_TITLE__ 0.1.1 · '+doc.name+' · '+labelName(doc.title)
  tab='comments';search=!!v.q;undo=[];redo=[];optionsAt=-1
  // Resolve pending replies before the first actionable preview.
  if(followsCodex())await poll()

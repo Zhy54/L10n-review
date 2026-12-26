@@ -87,6 +87,7 @@ function post(){
  const i=v.pos,r=rows[i],text=v.draft[i]?.trim()
  if(!text)return
  mutate(()=>{addComment(r,text,v.targets[i]||'');delete v.draft[i]},'意见已保存在本地')
+ if(linked)flush()
  $('posts').scrollTop=$('posts').scrollHeight
 }
 const language=$('language')

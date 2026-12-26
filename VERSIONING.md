@@ -1,8 +1,36 @@
 # L10n-review
 
+## 0.1.1 · 2026-12-26
+
+Both plugins support continuous review rounds, separate owner comments, explicit task approval and recovery after interruption. Use a fresh manuscript copy to start a new project. Version 0.1.0 projects remain with 0.1.0.
+
+## 0.1.1 Beta 8
+
+Allow the local stylesheet in the page and response security policies.
+
+## 0.1.1 Beta 7 · Timestamped reviews and local web assets
+
+Each session or submission starts a new journal under user-review. Only sealed, verified rounds marked for task extraction may produce proposals. The local server serves the interface shell, script and stylesheet separately.
+
+## 0.1.1 Beta 6 · Exit screen
+
+Keep the review page intact behind the stopped-service message. Send submitted comments to the local server immediately.
+
+## 0.1.1 Beta 5 · Offline handoff
+
+The browser exit button and console close handler seal saved comments for offline review. Interrupted writes stay isolated.
+
+## 0.1.1 Beta 4 · Local browser launch
+
+Both launchers select an available high port on loopback to avoid browser-blocked ports.
+
+## 0.1.1 Beta 3 · Review rounds
+
+Beta 2 introduced separate owner comments and sealed rounds. Beta 3 adds explicit recovery of interrupted tasks and review of previously sealed rounds. Both require new projects.
+
 ## 0.1.1 Beta 1 · GitHub source
 
-L10n Review and L10n Review Duet open the review in the local browser without printing the private link by default. Both skills clarify how to handle untrusted text and project permissions. The downloadable release remains 0.1.0.
+L10n Review and L10n Review Duet open the review in the local browser without printing the private link by default. Both skills clarify how to handle untrusted text and project permissions.
 
 ## 0.1.0 · 2026-12-26
 

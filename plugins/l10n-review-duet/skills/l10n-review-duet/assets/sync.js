@@ -1,3 +1,4 @@
+let roundStopped=false
 const linked=true
 const api=async(name,opts)=>{
  const response=await fetch(name,opts)
@@ -17,6 +18,7 @@ function paintStatus(){
  if($('saved'))$('saved').textContent=status()
 }
 function schedule(){
+ if(roundStopped)return
  dirty=true;paintStatus()
  clearTimeout(delay)
  delay=setTimeout(flush,120)
@@ -41,7 +43,8 @@ async function flush(){
  }
 }
 async function poll(){
- if(busy||stale||writing||dirty||modal.open||$('dyDialog')?.open||document.activeElement.matches('input,textarea,select'))return
+ if(roundStopped)return
+ if(document.getElementById('roundPanel')?.open||busy||stale||writing||dirty||modal.open||$('dyDialog')?.open||document.activeElement.matches('input,textarea,select'))return
  busy=true
  try{
   const data=await api('replies')
@@ -60,6 +63,7 @@ async function poll(){
 function startSync(){
  document.body.classList.add('linked')
  window.addEventListener('beforeunload',e=>{
+  if(roundStopped)return
   if(v.scroll!==scrollArea.scrollTop){v.scroll=scrollArea.scrollTop;schedule()}
   if(dirty||writing||stale){flush();e.preventDefault();e.returnValue=true}
  })

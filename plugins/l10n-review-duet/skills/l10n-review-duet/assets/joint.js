@@ -69,7 +69,7 @@ function dyShell(){
  }
  $('dy').innerHTML=`<div class="dy-rail">
  <div class="dy-brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#235d51"/><path d="M8 10Q14 10 18.5 14V31Q14 27 8 27Z" fill="#fff8e9"/><path d="M21.5 14Q26 10 32 10V27Q26 27 21.5 31Z" fill="#a7dac1"/><path d="M21.5 14L27 5V23L21.5 31Z" fill="#e9bb72"/></svg><strong>__REVIEW_BRAND__</strong>${dyBtn('rail','','close','','dy-mobile','收起侧栏')}</div>
- <div id="dyCounts"></div><div id="dyNav"></div><div class="dy-bottom">${dyBtn('help','使用说明','help')}<span>0.1.1 Beta 1</span></div></div>
+ <div id="dyCounts"></div><div id="dyNav"></div><div class="dy-bottom">${dyBtn('help','使用说明','help')}<span>0.1.1</span></div></div>
  <div class="dy-main"><div class="dy-toolbar">${dyBtn('rail','','panel','','','目录与筛选')}<b class="dy-name">${esc(doc.name)}</b><span class="dy-divider"></span><span class="dy-subtitle">三语联审${doc.joint.snapshot?' · 试阅副本':''}</span>
  <div class="grow"></div><label class="dy-find">${ic('search',16)}<input id="dySearch" type="search" autocomplete="off" placeholder="搜索全部译文、键和意见" aria-label="搜索全部条目"><kbd>Ctrl F</kbd></label>
  <div id="dyTools"></div>${dyBtn('export','导出','download','','dy-primary','导出审阅清单')}</div>
@@ -333,15 +333,17 @@ function dyClick(e){
   if(!text){box.focus();return}
   const targets=scene?dyItems().filter(x=>x.scenes?.includes(scene)):[m]
   const note={id:uuid(),at:now(),authorId:actor(),text,scene}
+  if(owner())note.ownerRef=note.id
   close()
   mutate(()=>{for(const x of targets)(x.notes??=[]).push(note);delete (v.dyDraft||{})[box.dataset.draft]},'意见已保存在 '+targets.length+' 条记录中')
+  flush()
   return
  }
  case 'sendComment':{
   const box=$('dyComment'),text=box.value.trim()
   if(!text){box.focus();return}
   mutate(()=>{addComment(r,text,previewId(r));delete (v.dyDraft||{})[box.dataset.draft]})
-  dyEdit(index);return
+  flush();dyEdit(index);return
  }
  case 'request':case 'doubt':{
   mutate(()=>{const f=feedbackOf(r,'',actor(),true);f[op]=!f[op]})
@@ -393,7 +395,7 @@ function dyClick(e){
   $('dyLanguage').onchange=async e=>{language.value=e.target.value;await language.onchange();e.target.value=language.value}
   return
  case 'size':a.font=i;close();break
- case 'help':dyPopup('__REVIEW_TITLE__ · 0.1.1 Beta 1',`<h3>读一组，分别定稿</h3><p>绿色为相对原译有改动的试读文字，删除线表示原译。点击任一译文可以切换版本、修订、讨论或进入单语页。勾选只认可这一侧。已阅只记录阅读位置和当时的试读版本。</p><h3>查上下文</h3><p>点原文查看依据和截图。点击功能名联查，点返回恢复原位置。点气泡可给当前条目或整个功能组写意见。旗帜单独管理待讨论事项。</p><h3>键盘</h3><p>Ctrl + F 搜索全库　J / K 移动　← / → 翻页　1 / 2 打开两侧版本　Ctrl + Z / Y 撤销和重做　Esc 返回</p><h3>本地审阅</h3><p>保存后再关闭页面和启动窗口。终审清单只列已认可的修改，导出不会更改语言资源。</p>${doc.joint.snapshot?`<h3>本地试阅副本</h3><p>本页进度独立计算。材料来自 ${esc(doc.joint.source)}，不继承原项目的阅读与审定记录，也不与其同步。</p>`:''}<p class="dy-reason">${esc(disk.folder)}</p>`,'help');return
+ case 'help':dyPopup('__REVIEW_TITLE__ · 0.1.1',`<h3>读一组，分别定稿</h3><p>绿色为相对原译有改动的试读文字，删除线表示原译。点击任一译文可以切换版本、修订、讨论或进入单语页。勾选只认可这一侧。已阅只记录阅读位置和当时的试读版本。</p><h3>查上下文</h3><p>点原文查看依据和截图。点击功能名联查，点返回恢复原位置。点气泡可给当前条目或整个功能组写意见。旗帜单独管理待讨论事项。</p><h3>键盘</h3><p>Ctrl + F 搜索全库　J / K 移动　← / → 翻页　1 / 2 打开两侧版本　Ctrl + Z / Y 撤销和重做　Esc 返回</p><h3>本地审阅</h3><p>保存后再关闭页面和启动窗口。终审清单只列已认可的修改，导出不会更改语言资源。</p>${doc.joint.snapshot?`<h3>本地试阅副本</h3><p>本页进度独立计算。材料来自 ${esc(doc.joint.source)}，不继承原项目的阅读与审定记录，也不与其同步。</p>`:''}<p class="dy-reason">${esc(disk.folder)}</p>`,'help');return
  default:return
  }
  jointRender();save()

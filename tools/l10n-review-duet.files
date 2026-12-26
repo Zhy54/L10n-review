@@ -1,12 +1,13 @@
 .codex-plugin/plugin.json
-assets/book.png
-examples/Reading.tsv
 LICENSE
 Open.cmd
-plugin.json
 README.md
 README.zh-CN.md
 README.zh-TW.md
+assets/book.png
+examples/Reading.tsv
+plugin.json
+skills/l10n-review-duet/SKILL.md
 skills/l10n-review-duet/assets/actions.js
 skills/l10n-review-duet/assets/art.svg
 skills/l10n-review-duet/assets/collab.css
@@ -24,6 +25,8 @@ skills/l10n-review-duet/assets/people.js
 skills/l10n-review-duet/assets/portable.css
 skills/l10n-review-duet/assets/preferences.js
 skills/l10n-review-duet/assets/receive.js
+skills/l10n-review-duet/assets/rounds.css
+skills/l10n-review-duet/assets/rounds.js
 skills/l10n-review-duet/assets/style.css
 skills/l10n-review-duet/assets/sync.js
 skills/l10n-review-duet/assets/tags.js
@@ -43,6 +46,7 @@ skills/l10n-review-duet/scripts/duiye.py
 skills/l10n-review-duet/scripts/importer.py
 skills/l10n-review-duet/scripts/language.py
 skills/l10n-review-duet/scripts/reply.py
+skills/l10n-review-duet/scripts/rounds.py
 skills/l10n-review-duet/scripts/server.py
+skills/l10n-review-duet/scripts/tasks.py
 skills/l10n-review-duet/scripts/yiyue.py
-skills/l10n-review-duet/SKILL.md

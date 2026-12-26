@@ -41,7 +41,9 @@ def load_project(folder):
     cfg = parse(public_file(folder, 'project.json').read_bytes())
     require(cfg.get('reviews') == 'reviews.json' and cfg.get('replies') == 'replies.json',
             'Unexpected public file names')
-    doc = parse(public_file(folder, 'reviews.json').read_bytes())
+    require(cfg.get('storage')==3, 'This version needs a new project folder. Please import a separate copy.')
+    from rounds import compose
+    doc = compose(Path(folder).resolve())
     require(doc.get('id') and doc['id'] == cfg.get('id'), 'Project and review IDs differ')
     require(doc.get('format') in DOCUMENTS and doc['format'] == cfg.get('format', 'yiyue/1'),
             'Unsupported project format. Use the matching tool.')
@@ -194,7 +196,7 @@ def main():
     if args.batch:
         source = args.batch.absolute().resolve()
         require(source.parent != folder or source.name.lower() not in
-                ('progress.private.json', 'reviews.json', 'project.json', 'replies.json', 'appearance.json'),
+                ('progress.private.json', 'reviews.json', 'project.json', 'replies.json', 'appearance.json','owner.json','comments.json','manuscript.json'),
                 'Use a separate batch file')
         batch = parse(source.read_bytes())
         envelope(batch, doc['id'])

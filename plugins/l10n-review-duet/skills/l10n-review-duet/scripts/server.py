@@ -1,7 +1,7 @@
 """Local, single-project companion for YiYue."""
 import argparse, hashlib, json, os, secrets, tempfile, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from threading import RLock
+from threading import RLock, Thread
 from pathlib import Path
 
 app = Path(__file__).resolve().parent
@@ -62,7 +62,11 @@ def identity(doc):
                 if row['language']!=lang or row['id']!=k['uid']+'@'+lang or row['en']!=k['en']:raise ValueError('配对不匹配')
     return [(r['id'],r['en']) for r in doc['rows']]
 
-initial=read(review)
+import rounds
+session=rounds.Session(folder)
+def current():
+    return encode(rounds.compose(folder,session.active))
+initial=json.loads(current())
 source=identity(initial)
 term_sources={}
 del initial
@@ -75,9 +79,12 @@ prefs=folder/'appearance.json'
 def appearance():
     return settings(read(prefs),[]) if prefs.exists() else dict(DEFAULT,locale='zh-CN')
 from language import translate
-def build_page(locale):
+def build_assets(locale):
     def asset(name):
         return (app.parent/'assets'/name).read_text(encoding='utf-8')
+    def optional_art(name):
+        try:return asset(name)
+        except FileNotFoundError:return ''
     page=asset('index.html')
     style='\n'.join(asset(n+'.css') for n in ('style','versions','feedback','portable','collab'))
     code='\n'.join(asset(n+'.js') for n in ('icons','tags','sync','preferences','view','actions','people','terms','receive','exchange'))
@@ -86,9 +93,19 @@ def build_page(locale):
         style+='\n'+asset('joint.css')
         from language import paired_ui
         code=paired_ui(app.parent/'assets',locale,asset('joint.js'))+'\n'+code
-    return (page.replace('/*DATA*/','const examples=[]').replace('/*STYLE*/',style)
-            .replace('<!--ART-->',asset('art.svg')).replace('<!--NIGHT-->',asset('night.svg'))
-            .replace('/*APP*/',code)).encode()
+    code+='\n'+asset('rounds.js')
+    style+=asset('rounds.css')
+    # Only static, translated templates go into the bundle. Project data comes from /state.
+    head,body=page.split('<body>',1)
+    template,script=body.split('<script>',1)
+    template=template.replace('<!--ART-->',optional_art('art.svg')).replace('<!--NIGHT-->',optional_art('night.svg'))
+    script=script.split('</script>',1)[0].replace('/*DATA*/','const examples=[]').replace('/*APP*/',code)
+    script='document.body.innerHTML='+json.dumps(template,ensure_ascii=False)+';\n'+script
+    head=head.replace('<style>/*STYLE*/</style>','<link rel="stylesheet" href="review.css">')
+    shell=head+'<body><script src="review.js" defer></script></body></html>'
+    return {'':(shell.encode(),'text/html'),'review.js':(script.encode(),'text/javascript'),
+            'review.css':(style.encode(),'text/css')}
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -100,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control','no-store')
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('X-Frame-Options','DENY')
-        self.send_header('Content-Security-Policy',"default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
@@ -108,8 +125,10 @@ class Handler(BaseHTTPRequestHandler):
     def get_locked(self):
         if self.headers.get('Host')!=host:
             return self.send(403,{})
-        if self.path=='/'+token+'/':
-            return self.send(200,build_page(appearance()['locale']))
+        root='/'+token+'/'
+        if self.path in (root,root+'review.js',root+'review.css'):
+            assets=build_assets(appearance()['locale'])
+            return self.send(200,*assets[self.path[len(root):]])
         prefix='/'+token+'/shots/'
         if self.path.startswith(prefix):
             name=self.path[len(prefix):]
@@ -121,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
             try:return self.send(200,appearance())
             except (ValueError,OSError,KeyError,TypeError):return self.send(422,{})
         if self.path=='/'+token+'/state':
-            raw, ui = review.read_bytes(), progress.read_bytes()
+            raw, ui = current(), progress.read_bytes()
             return self.send(200,dict(doc=json.loads(raw),ui=json.loads(ui),rev=revision(raw,ui),folder=str(folder),config=config,termSources=term_sources))
         if self.path=='/'+token+'/replies':
             try: data=read(replies)
@@ -131,18 +150,39 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         with guard:self.post_locked()
     def post_locked(self):
-        if self.path not in ('/'+token+'/save','/'+token+'/locale') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':
+        if session.closed:return self.send(409,{})
+        if self.path=='/round-agent':
+            if (self.headers.get('Host')!=host or self.headers.get('Origin') or
+                self.headers.get('X-Round-Key')!=session.secret):
+                return self.send(403,{})
+            try:
+                size=int(self.headers['Content-Length'])
+                if not 0<size<=2000000:raise ValueError()
+                answer=session.handle(json.loads(self.rfile.read(size)),agent=True)
+                return self.send(200,dict(result=answer))
+            except (ValueError,TypeError,KeyError,OSError):
+                return self.send(409,{})
+        if self.path not in ('/'+token+'/save','/'+token+'/locale','/'+token+'/rounds') or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get('Content-Type')!='application/json':
             return self.send(403,{})
         try:
             size=int(self.headers['Content-Length'])
             if not 0<size<=32000000:return self.send(413,{})
             data=json.loads(self.rfile.read(size))
+            if self.path.endswith('/rounds'):
+                if data['op'] in ('seal','textOnly','recover','exit') and data['rev']!=revision(current(), progress.read_bytes()):
+                    return self.send(409,{})
+                if data['op']=='exit':
+                    session.close()
+                    self.send(200,dict(result=True))
+                    Thread(target=server.shutdown,daemon=True).start()
+                    return
+                return self.send(200,dict(result=session.handle(data)))
             if self.path.endswith('/locale'):
                 prefs=folder/'appearance.json'
                 if data.get('locale') not in ('en','zh-CN','zh-TW'):return self.send(422,{})
                 put(prefs,settings(appearance(),['locale='+data['locale']]))
                 return self.send(200,{})
-            raw, ui = review.read_bytes(), progress.read_bytes()
+            raw, ui = current(), progress.read_bytes()
             if data['rev']!=revision(raw,ui):return self.send(409,{})
             if 'doc' not in data:
                 if not isinstance(data.get('ui'),dict):raise ValueError()
@@ -150,13 +190,58 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200,dict(rev=revision(raw,encode(data['ui']))))
             if identity(data['doc'])!=source:raise ValueError()
             changed = data['doc']!=json.loads(raw)
-            if changed:put(review,data['doc'])
+            if changed:session.save(data['doc'])
             put(progress,data['ui'])
-            self.send(200,dict(rev=revision(encode(data['doc']) if changed else raw,encode(data['ui']))))
+            self.send(200,dict(rev=revision(current(),progress.read_bytes())))
         except (KeyError,ValueError,TypeError,OSError):
             self.send(500,{})
 
-with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
+def local_server():
+    # Some systems allocate low ports that web browsers refuse to open.
+    for _ in range(32):
+        try:
+            return ThreadingHTTPServer(('127.0.0.1',49152+secrets.randbelow(16384)),Handler)
+        except OSError:
+            continue
+    raise SystemExit('No available local review port.')
+
+def watch_close():
+    import signal
+    def interrupted(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, interrupted)
+    if os.name != 'nt':
+        signal.signal(signal.SIGHUP, interrupted)
+        return
+    import ctypes
+    from ctypes import wintypes
+    callback = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.DWORD)
+
+    @callback
+    def closing(event):
+        if event not in (2, 5, 6):
+            return False
+        if guard.acquire(timeout=2):
+            try:
+                session.close()
+                (folder/'.round-session').unlink(missing_ok=True)
+            except (OSError, ValueError):
+                pass  # The original file remains for isolation on next startup.
+            finally:
+                guard.release()
+        return True
+
+    register = ctypes.WinDLL('kernel32', use_last_error=True).SetConsoleCtrlHandler
+    register.argtypes = [callback, wintypes.BOOL]
+    register.restype = wintypes.BOOL
+    if not register(closing, True):
+        raise ctypes.WinError(ctypes.get_last_error())
+    signal.signal(signal.SIGBREAK, interrupted)
+    return closing  # Keep the native callback alive for the service lifetime.
+
+
+with local_server() as server:
+    close_handler = watch_close()
     host='127.0.0.1:'+str(server.server_port)
     url='http://'+host+'/'+token+'/'
     if args.no_browser:
@@ -169,5 +254,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
         if not opened:
             raise SystemExit('Could not open a browser. Start the review locally in a desktop session.')
         print('Review opened in your local browser. Press Ctrl+C to stop.', flush=True)
+    link=rounds.safe(folder/'.round-session')
+    with tempfile.NamedTemporaryFile(dir=folder,delete=False) as stream:
+        stream.write(f'{server.server_port} {session.secret}'.encode('ascii'))
+    os.replace(stream.name,link)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
+    finally:
+        with guard:
+            link.unlink(missing_ok=True)
+            session.close()

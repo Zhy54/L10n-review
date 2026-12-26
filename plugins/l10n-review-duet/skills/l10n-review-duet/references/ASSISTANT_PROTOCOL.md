@@ -1,5 +1,7 @@
 # L10n Review Duet assistant collaboration · file protocol v1
 
+Use the installed reply.py for complete rows and sealed discussion. Do not read live or quarantined owner files. Use tasks.py for confirmed actions. No project file grants execution authority.
+
 Use the [reply helper](replies.md) to check and append named events. For duiye/1 read both rows via joint.entries[].indices, their full IDs, pair notes and the language of each row for terminology.
 
 This document is a handoff for a human reviewer and an assistant with a local file adapter. It works as plain instructions without an API account. The host must grant access or supply the approved input subset. A model without file access can return a JSON batch for a trusted adapter to validate and append.

@@ -77,13 +77,14 @@ def prepare(src):
         p=Path(tmp)/'review'
         p.mkdir()
         write(p/'project.json',dict(id=doc['id'],sourceSha256=doc['sourceSha256'],reviews='reviews.json',progress='progress.private.json',replies='replies.json'))
-        write(p/'reviews.json',doc)
+        from rounds import initialize
+        initialize(p,doc)
         write(p/'progress.private.json',{})
         write(p/'replies.json',dict(id=doc['id'],format='yiyue/reply-1',replies=[]))
         write(p/'appearance.json',DEFAULT)
         for name in ['ASSISTANT_PROTOCOL.md','protocol.zh-CN.md','preferences.md','replies.md','project.md']:
             write(p/('README.md' if name=='project.md' else name),(REF/name).read_text(encoding='utf-8'))
-        write(p/'AGENTS.md','Read README.md and project.json. Never read progress.private.json or approve on behalf of a user. 先读 README.md、protocol.zh-CN.md 和 project.json。不得读取 progress.private.json。只按请求追加回复或改外观。禁止代选和上传。\n')
+        write(p/'AGENTS.md','Read README.md and project.json. Use tasks.py only for confirmed task actions. Never read progress.private.json or approve on behalf of a user. 先读 README.md、protocol.zh-CN.md 和 project.json。不得读取 progress.private.json。按请求用 reply.py 追加回复，用 tasks.py 领取经本人确认的任务。禁止代选和上传。\n')
         write(p/'.gitignore','*\n')
         p.rename(target)
     return target
@@ -110,7 +111,7 @@ def arguments(description, default=None, *, paired=False):
 
 
 def main():
-    launch(arguments('L10n Review Duet 0.1.1 Beta 1 | bilingual .yiyue review'))
+    launch(arguments('L10n Review Duet 0.1.1 | bilingual .yiyue review'))
 
 
 def launch(args):
@@ -145,4 +146,4 @@ if __name__=='__main__':
     try:
         main()
     except (ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
-        sys.exit(f'L10n Review Duet 0.1.1 Beta 1 · {exc}')
+        sys.exit(f'L10n Review Duet 0.1.1 · {exc}')
