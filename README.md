@@ -4,6 +4,29 @@
 
 Read a translation in context, compare alternatives and leave a decision on the exact wording you want to keep. Both tools run locally in a browser. You can ask a coding assistant to prepare the manuscript or respond to a comment.
 
+## Choose a review tool
+
+| Your material | Download from Releases | Try it |
+|---|---|---|
+| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
+
+### L10n Review · Compare alternative translations
+
+The English–French sample has two translations for “Open a document”. Select either wording in the centre and read the comment on the right explaining why the reviewer prefers *Ouvrir*.
+
+![Two French translations of the same button and a comment comparing Ouvrir with Choisir](docs/images/review-en.png)
+
+### L10n Review Duet · Approve each translation separately
+
+**Duet offers a three-way comparison** of one source text and two translations side by side. Edit both translations on the same page, approve each independently and leave notes that apply to both.
+
+![English, Simplified Chinese and Traditional Chinese side by side. The reviewer approved a change on the first row and kept the original Traditional Chinese on the second](docs/images/duet-en.png)
+
+Compare Simplified and Traditional Chinese, Spanish as used in Spain and Mexico, or Portuguese as used in Brazil and Portugal. You can also compare translations into different languages, such as French and Japanese versions of the same English text.
+
+When setting up Duet, the assistant identifies the source and both translation languages, including regional variants. The review page and exported lists share the same labels. For example, use `--columns "fr=French" "es-ES=Spanish (Spain)" "es-MX=Spanish (Mexico)"`. Reopening a project keeps the labels, even if you change the interface language.
+
 ## Submit review rounds and confirm tasks
 
 Open **Round tasks** in the sidebar and select **Submit round** to seal your comments and keep reviewing. Ask your assistant to review that round, answer discussion and propose actions. Refresh the panel, edit or combine proposals, select the ones to run and confirm. Ask the assistant to pick up the confirmed tasks. The local server does not run an AI or execute comments.
@@ -11,19 +34,6 @@ Open **Round tasks** in the sidebar and select **Submit round** to seal your com
 Use **Submit and stop server** or close the server window. When the service receives the close event, it seals saved comments in user-review/ with a SHA-256 checksum. Your assistant can review and propose tasks offline. Reopen the project to confirm. Closing a browser tab alone leaves the server running. Each start and submission opens a new UTC timestamp file. Discussion only keeps allowTaskExtraction false. A forced stop leaves an unsealed file for manual review. A matching checksum does not prove authorship.
 
 After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. This version requires a new project. Import a separate copy of the manuscript and keep existing projects with their original tool.
-
-## Choose a download
-
-| Your material | Download from Releases | Try it |
-|---|---|---|
-| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
-
-**Duet offers a three-way comparison** of one source text and two translations side by side. Edit both translations on the same page, approve each independently and leave notes that apply to both.
-
-Compare Simplified and Traditional Chinese, Spanish as used in Spain and Mexico, or Portuguese as used in Brazil and Portugal. You can also compare translations into different languages, such as French and Japanese versions of the same English text.
-
-When setting up Duet, the assistant identifies the source and both translation languages, including regional variants. The review page and exported lists share the same labels. For example, use `--columns "fr=French" "es-ES=Spanish (Spain)" "es-MX=Spanish (Mexico)"`. Reopening a project keeps the labels, even if you change the interface language.
 
 ## Install an Agent Skill for Codex
 
