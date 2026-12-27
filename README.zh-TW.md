@@ -6,10 +6,10 @@
 
 ## 選擇審閱工具
 
-| 手上的材料 | 在 Releases 選擇 | 試讀 |
-|---|---|---|
-| 一份原文和一份譯文，語言不限 | **L10n-譯閱** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [英法雙語稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| 三語聯合對照，一份原文、兩種譯文 | **L10n-對頁** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [簡繁聯審表](plugins/l10n-review-duet/examples/Reading.tsv) |
+| 手上的材料 | 在 Releases 選擇 | 試讀 | skills.sh |
+|---|---|---|---|
+| 一份原文和一份譯文，語言不限 | **L10n-譯閱** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [英法雙語稿](plugins/l10n-review/examples/Fieldnotes.tsv) | [l10n-review](https://www.skills.sh/zhy54/l10n-review/l10n-review) |
+| 三語聯合對照，一份原文、兩種譯文 | **L10n-對頁** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [簡繁聯審表](plugins/l10n-review-duet/examples/Reading.tsv) | [l10n-review-duet](https://www.skills.sh/zhy54/l10n-review/l10n-review-duet) |
 
 ### 譯閱 · 比較同一句的不同譯法
 

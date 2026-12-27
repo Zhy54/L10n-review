@@ -6,10 +6,10 @@ Read a translation in context, compare alternatives and leave a decision on the 
 
 ## Choose a review tool
 
-| Your material | Download from Releases | Try it |
-|---|---|---|
-| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
+| Your material | Download from Releases | Try it | skills.sh |
+|---|---|---|---|
+| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) | [l10n-review](https://www.skills.sh/zhy54/l10n-review/l10n-review) |
+| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) | [l10n-review-duet](https://www.skills.sh/zhy54/l10n-review/l10n-review-duet) |
 
 ### L10n Review · Compare alternative translations
 
