@@ -8,8 +8,8 @@
 
 | 手上的材料 | 在 Releases 中选择 | 试读 |
 |---|---|---|
-| 一份原文和一份译文，语种不限 | **L10n-译阅** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [英法双语稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| 三语联合对比，一份原文、两种译文 | **L10n-对页** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [简繁联审表](plugins/l10n-review-duet/examples/Reading.tsv) |
+| 一份原文和一份译文，语种不限 | **L10n-译阅** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [英法双语稿](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| 三语联合对比，一份原文、两种译文 | **L10n-对页** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [简繁联审表](plugins/l10n-review-duet/examples/Reading.tsv) |
 
 ### 译阅 · 比较同一句的不同译法
 
@@ -27,17 +27,25 @@
 
 助手部署对页时，会根据原文和两种译文的实际语种、地区设置列名。联审页和导出清单使用相同的名称。例如，法语原文配两种西班牙语译文时，可用 `--columns "fr=法语" "es-ES=西班牙语（西班牙）" "es-MX=西班牙语（墨西哥）"`。续阅和切换界面语言时保留列名。
 
+## 结合语境核对术语和译法
+
+打开「译前资料」查看调研报告、术语库和资料出处。点条目旁的「依据」，可以看到这条原文在相应语言中的历史用例和用词建议。隔字空格、格式标记和一词多义都可能触发术语提示，请结合上下文判断。
+
+请助手整理稿件时，可以保留已有译文，把补译单独列为初稿。换一位助手接手时，可以让它在同一工程里读完讨论，署名回复。试读候选不会自动认可。常用的审校要求可以存到「提示管理」，需要时复制给助手。
+
+[下载两份示例工程](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/L10n-review-examples-0.1.2.zip)，将示例包和相应工具包分别解压。把整个 `Leaf.zh-CN.yiyue` 文件夹拖到译阅的 `Open.cmd` 上，比较 *Pin* 在工具栏和详情页的不同译法。用对页打开 `StoryPad.duiye`，可以同时看到 *Archive* 的简中原译「删除」、修改建议「归档」和繁中初译「封存」。两个产品均为虚构示例。
+
 ## 提交本轮意见并确认任务
 
 在侧栏打开「本轮任务」，点击「提交本轮」封存本人意见，随后可继续审阅。请助手整理指定轮次，直接回应讨论，只把需要操作的内容列为候选任务。刷新面板后可编辑、拆分、合并或暂缓，勾选后确认，再让助手领取执行。网页服务不会自行调用 AI 或执行评论。
 
 点击「提交并退出服务」或关闭服务窗口。服务收到关闭通知时，已保存的本人意见会按轮封存到 user-review/，附 SHA-256 校验文件。之后可请助手离线整理，重新打开项目再确认执行。只关闭浏览器标签不会退出服务。每次启动和提交都会生成新的 UTC 时间戳文件。选择「仅存为讨论」时，allowTaskExtraction 保持为 false。强制结束留下的未封存意见须手动复核。校验一致不代表已确认作者身份。
 
-重启后请逐条复核隔离的意见，再选择仅恢复讨论或纳入本轮。未执行的任务需要重新授权，执行中断的任务请先核实结果。本版使用新的项目格式。请用原稿副本新建项目，已有项目留在原版本中使用。
+重启后请逐条复核隔离的意见，再选择仅恢复讨论或纳入本轮。未执行的任务需要重新授权，执行中断的任务请先核实结果。已有工程请保留完整目录和原版工具，用副本试用 0.1.2。新建工程请使用原稿副本。译阅支持用 `--history` 从部分旧版单文件工程恢复已保存的决定，恢复后请核对版本和认可结果。
 
 ## 在 Codex 项目中安装单个技能
 
-安装 Git 和 Node.js 22.20 或更高版本后，在项目目录中按需运行下面的一条命令。每条命令从 GitHub 当前源码（0.1.1）安装一个技能到 `.agents/skills/`。如需完整的 Codex 插件、Windows 启动器和示例，请下载上方的 0.1.1 正式版 ZIP。
+安装 Git 和 Node.js 22.20 或更高版本后，在项目目录中按需运行下面的一条命令。每条命令从 GitHub 当前源码（0.1.2）安装一个技能到 `.agents/skills/`。如需完整的 Codex 插件、Windows 启动器和示例，请下载上方的 0.1.2 正式版 ZIP。
 
 **[译阅 · 一份译文](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
 

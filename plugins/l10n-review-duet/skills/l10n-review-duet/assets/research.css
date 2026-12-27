@@ -1,0 +1,96 @@
+/* The reading surface stays in place while the evidence sheet is open. */
+#rail button.preLaunch,#dyNav button.preLaunch{display:flex;align-items:center;justify-content:flex-start;gap:8px;font-weight:600;width:100%;color:var(--violet);background:var(--light);margin:8px 0;padding:9px 12px}
+#rail button.preLaunch span,#dyNav button.preLaunch span{font-size:12px;opacity:.9;margin-left:auto}
+#dyNav button.preLaunch{background:var(--tint);color:var(--pine)}
+.meta .preBadge,#dy .dy-id .preBadge{display:inline-flex;padding:3px 7px;font-size:12px;line-height:1.4;gap:4px;flex-shrink:0}
+.meta .preBadge.hit{background:var(--light);color:var(--violet)}
+#dy .dy-id .preBadge.hit{background:var(--tint);color:var(--pine)}
+.preOrigin{padding:8px 10px;margin:10px 0;background:var(--light);border-radius:8px;overflow-wrap:anywhere}
+.preOrigin small{display:block}
+.preOrigin button{padding:4px 0;font-size:13px;color:var(--violet)}
+#researchPanel{
+ --pre-bg:#f5f6fa;--pre-panel:#fff;--pre-txt:#232b40;--pre-dim:#56637b;--pre-line:#dfe4ef;--pre-accent:#5342b9;--pre-wash:#f0edff;--pre-ok:#136458;--pre-warn:#8a5115;--pre-amber:#fff3dd;--pre-good:#e5f5ef;
+ width:min(880px,95vw);height:min(830px,91dvh);max-height:94dvh;padding:0;border:1px solid var(--pre-line);overflow:hidden;background:var(--pre-bg);color:var(--pre-txt);font-size:15px;line-height:1.6;text-align:left;box-shadow:0 26px 98px #10213b40
+}
+#researchPanel.preDark{
+ color-scheme:dark;--pre-bg:#181c27;--pre-panel:#252b39;--pre-txt:#edf1fd;--pre-dim:#b3bfd4;--pre-line:#3c465c;--pre-accent:#c4b9ff;--pre-wash:#3a345e;--pre-ok:#a6e8cf;--pre-warn:#ffd69c;--pre-amber:#503822;--pre-good:#1d473d
+}
+#researchPanel.preDuet{--pre-accent:#1c6350;--pre-wash:#e2f2eb;--pre-bg:#f4f6f2;--pre-line:#dfe7df;--pre-txt:#243832;--pre-dim:#53685e}
+#researchPanel.preDuet.preDark{--pre-accent:#9ce3c3;--pre-wash:#264137;--pre-bg:#15221f;--pre-panel:#1c2d27;--pre-txt:#e0f5eb;--pre-line:#33493f;--pre-dim:#b6cec3}
+#researchPanel[open]{display:flex;flex-direction:column}
+#researchPanel::backdrop{background:#1120355e;backdrop-filter:blur(4px)}
+#researchPanel :is(.preHead,.preTabs,.preTools,.preIntro,.preIntro>div,.preTags,.preCoverage,.preTitle,.preLinks>div,.preFreq>div){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#researchPanel :is(.preHead,.preTabs,.preTools){background:var(--pre-panel);padding:0 24px;flex-shrink:0}
+#researchPanel .preHead{padding-top:17px;flex-wrap:nowrap;gap:16px}
+#researchPanel .preHead h2{margin:0;font-size:20px;white-space:nowrap}
+#researchPanel .preHead>span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--pre-dim);flex:1}
+#researchPanel .preTabs{gap:5px;flex-wrap:nowrap;overflow:auto;padding-top:10px;border-bottom:1px solid var(--pre-line)}
+#researchPanel button{color:var(--pre-dim);font-size:14px;padding:6px 10px;white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;min-height:30px;font-weight:500;line-height:1.4}
+#researchPanel .preTabs button{border-radius:0;white-space:nowrap;padding:10px 12px 12px;border-bottom:3px solid transparent}
+#researchPanel button:is(:hover,.preOn){color:var(--pre-accent);background:var(--pre-wash)}
+#researchPanel .preTabs .preOn{font-weight:600;border-color:var(--pre-accent);background:transparent}
+#researchPanel .preTools{padding:12px 24px;border-bottom:1px solid var(--pre-line)}
+#researchPanel .preTools :is(label,select){background:var(--pre-bg);border:1px solid var(--pre-line);padding:7px 10px;border-radius:9px;display:flex;align-items:center;gap:8px;height:38px;font-size:14px;max-width:35%;color:var(--pre-txt)}
+#researchPanel .preTools label{flex:1;max-width:none;min-width:135px}
+#researchPanel .preTools label:focus-within{outline:2px solid var(--pre-accent)}
+#researchPanel .preTools input{background:transparent;color:var(--pre-txt);border:none;padding:0;min-width:0}
+#researchPanel .preTools input::placeholder{color:var(--pre-dim)}
+#researchPanel #preBody{min-height:0;overflow:auto;flex:1;padding:20px 24px 28px;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-gutter:stable}
+#researchPanel #preBody:focus{outline:none}
+#researchPanel .preIntro{gap:9px;margin:0 0 17px}
+#researchPanel .preIntro strong{font-size:18px}
+#researchPanel .preIntro>div{margin-left:auto;gap:4px}
+#researchPanel .preIntro button{background:var(--pre-wash);color:var(--pre-accent);white-space:nowrap;font-size:13px}
+#researchPanel .preCard{background:var(--pre-panel);border-radius:12px;border:1px solid var(--pre-line);padding:17px 20px;margin:0 0 12px}
+#researchPanel h3{color:var(--pre-txt);margin:14px 0 10px;font-size:16px;letter-spacing:0;line-height:1.5}
+#researchPanel .preCard h3{margin:6px 0 0;font-size:17px}
+#researchPanel h3 span{font-weight:400;font-size:14px;color:var(--pre-dim)}
+#researchPanel p{margin:7px 0;white-space:pre-wrap;line-height:1.75;color:var(--pre-txt);font-size:15px}
+#researchPanel p:last-child{margin-bottom:0}
+#researchPanel .preTitle{justify-content:space-between;margin:5px 0}
+#researchPanel .preTitle strong{font-size:16px}
+#researchPanel :is(.preCoverage,.preTags){gap:6px;margin:0 0 7px}
+#researchPanel .prePill{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12.5px;line-height:1.7;background:var(--pre-bg);color:var(--pre-dim)}
+#researchPanel .prePill:is(.pending,.banned){background:var(--pre-amber);color:var(--pre-warn)}
+#researchPanel .prePill:is(.observed,.final){background:var(--pre-good);color:var(--pre-ok)}
+#researchPanel .prePill:is(.inferred,.tentative){background:var(--pre-wash);color:var(--pre-accent)}
+#researchPanel :is(.preRef,.preLinks,.preVariants){border-top:1px solid var(--pre-line);margin-top:12px;padding-top:9px}
+#researchPanel summary{color:var(--pre-accent);font-size:14px;cursor:pointer;user-select:none}
+#researchPanel :is(small,.preRef span){font-size:13px;color:var(--pre-dim);display:block;white-space:pre-wrap}
+#researchPanel .preRef span{margin:5px 0}
+#researchPanel .preRef p{font-size:14px}
+#researchPanel .preLine{display:grid;grid-template-columns:minmax(5em,19%) 1fr;gap:12px;margin-top:9px}
+#researchPanel .preLine>div{white-space:pre-wrap;min-width:0}
+#researchPanel .preVariants>div{white-space:pre-wrap}
+#researchPanel :is(.preLinks,.preFreq)>div{gap:5px;margin-top:8px}
+#researchPanel .preFreq small{margin-top:8px}
+#researchPanel .preKey,#researchPanel .prePrimary{display:inline-flex;background:var(--pre-wash);font-size:13px;color:var(--pre-accent);padding:4px 9px}
+#researchPanel .prePrimary{margin:2px 4px 2px 0}
+#researchPanel .preVariants .preKey{margin:5px 10px 5px 0}
+#researchPanel :is(.preKey,.prePrimary):hover{text-decoration:underline}
+#researchPanel .preMore{margin:auto;border:1px solid var(--pre-line)}
+#researchPanel .preEmpty{color:var(--pre-dim);padding:22px;background:var(--pre-panel);border-radius:12px}
+@media(max-width:640px){
+ #researchPanel{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ #researchPanel :is(.preHead,.preTabs,.preTools,#preBody){padding-left:12px;padding-right:12px}
+ #researchPanel .preTabs button{padding:8px 6px;font-size:13px}
+ #researchPanel .preTools{gap:6px}
+ #researchPanel .preTools label{flex-basis:100%}
+ #researchPanel .preTools select{max-width:48%;flex:1}
+ #researchPanel .preCard{padding:13px}
+ #researchPanel .preLine{display:block}
+ #researchPanel .preIntro>div{margin-left:0}
+}
+
+
+#researchPanel .prePrompt{margin-top:12px}
+#researchPanel .prePrompt .preTags:last-child{margin:12px 0 0}
+#prePromptEdit{width:min(540px,94vw);max-height:94dvh;overflow:auto}
+#prePromptEdit.preDark{background:#252b39;color:#edf1fd;color-scheme:dark}
+#prePromptEdit label{display:block;margin:13px 0 5px;font-size:14px}
+#prePromptEdit :is(input,textarea,select){display:block;border:1px solid #8b96a8;border-radius:8px;background:transparent;color:inherit;margin-top:5px;padding:8px 10px;max-width:100%;font:inherit}
+#prePromptEdit textarea{max-height:40dvh;resize:vertical}
+#prePromptEdit :is(input,textarea):focus{outline:2px solid #887fe0}
+#prePromptEdit [role=alert]{color:#c56532}
+#prePromptEdit .flex{justify-content:flex-end;margin-top:16px}
+#prePromptEdit button:not(.primary){color:inherit}

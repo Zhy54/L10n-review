@@ -49,10 +49,11 @@ window.addEventListener('storage',e=>{
 function toast(msg,t=2400){clearTimeout(popTimer);$('toast').textContent=msg;$('toast').classList.add('on');popTimer=setTimeout(()=>$('toast').classList.remove('on'),t)}
 async function load(i){
  resetTerms();state.current=i;v=state.projects[i];doc=v.doc;rows=doc.rows
- document.title='__REVIEW_TITLE__ 0.1.1 · '+doc.name+' · '+labelName(doc.title)
+ document.title='__REVIEW_TITLE__ 0.1.2 · '+doc.name+' · '+labelName(doc.title)
  tab='comments';search=!!v.q;undo=[];redo=[];optionsAt=-1
  // Resolve pending replies before the first actionable preview.
- if(followsCodex())await poll()
+ // Receiving submitted feedback and following a legacy recommendation are separate choices.
+ if(linked)await poll()
  render(false);scrollArea.scrollTop=v.scroll;save()
 }
 const filters={all:'全部条目',open:'待认可',approved:'已认可',doubt:'存疑',fresh:'有新回复',request:'待改译',codexRecommended:'推荐',codexDoubt:'质疑'}
@@ -114,7 +115,7 @@ function nav(){
  const total=rows.filter(r=>!v.dySide||v.dySide===r.language);let n=total.filter(r=>r.approved).length
  $('nav').innerHTML=`<button data-a="projects" class="project">${projectLogo(doc)}<strong>${esc(doc.name)}</strong>${ic('switch',16)}</button>
  <div class="progress"><div>审阅进度<span><b>${n}</b> / ${total.length}</span></div><div class="track"><div style="width:${n/total.length*100}%"></div></div></div>
- ${sourcePicker()}<h4>审阅筛选</h4>${Object.entries(filters).map(([k,name])=>b('filter',k,name+(k==='fresh'&&rows.some(r=>r.fresh)?'<i class="dot"></i>':'')+'<em>'+rows.filter(r=>hit(r,k)).length+'</em>',v.filter===k?'current':'',k)).join('')}
+ ${study.launch()}${sourcePicker()}<h4>审阅筛选</h4>${Object.entries(filters).map(([k,name])=>b('filter',k,name+(k==='fresh'&&rows.some(r=>r.fresh)?'<i class="dot"></i>':'')+'<em>'+rows.filter(r=>hit(r,k)).length+'</em>',v.filter===k?'current':'',k)).join('')}
  ${tagNav()}<hr><h4>文档目录</h4>${doc.sections.map((s,i)=>b('section','',`<span class="index">${num(i+1,2)}</span><span title="${esc(s)}">${esc(s)}</span>`,rows[v.pos]?.group===i?'here':'',i)).join('')}`
 }
 function top(){
@@ -132,7 +133,7 @@ function tools(){
 }
 function actions(r,i){
  const target=previewId(r),chosen=r.approved===target,f=feedbackOf(r)
- return `<div class="actions">${b('approve','check',chosen?'撤回认可':r.approved?'改为认可此版':'认可',chosen?'ok':'bordered','','',!owner())}
+ return `<div class="actions">${b('approve','check',chosen?'撤回认可':r.approved?'改为认可此版':'认可',chosen?'ok':'bordered','','',!owner()||!candidate(r).text.trim())}
  ${b('edit','edit','修订','',target)}
  ${b('doubt','doubt',f.doubt?'取消存疑':'标疑',f.doubt?'flagged':'')}
  ${b('request','request',f.request?'取消改译':'请改译',f.request?'lit':'','','标记为等待 助手提供新译文')}
@@ -148,7 +149,7 @@ function feedback(c){
 }
 function version(r,c,meta){
  let on=previewId(r)===c.id
- return `<div class="variant ${on?'selected':''}">${feedback(c)}${b('approveVersion','check',c.id===r.approved?'已认可':'认可',c.id===r.approved?'direct ok':'direct',c.id,'认可 '+titleOf(c),c.id===r.approved||!owner())}${b('choose','',`<i class="radio"></i><span class="versionBody"><span class="signals">${signals(r,c)}</span><span class="translated">${esc(c.text)}</span><span class="provenance">${meta}</span></span>`,'version',c.id,'选择 '+titleOf(c))}
+ return `<div class="variant ${on?'selected':''}">${feedback(c)}${b('approveVersion','check',c.id===r.approved?'已认可':'认可',c.id===r.approved?'direct ok':'direct',c.id,'认可 '+titleOf(c),c.id===r.approved||!owner()||!c.text.trim())}${b('choose','',`<i class="radio"></i><span class="versionBody"><span class="signals">${signals(r,c)}</span><span class="translated">${esc(c.text)}</span><span class="provenance">${meta}</span></span>`,'version',c.id,'选择 '+titleOf(c))}
  ${b('rename','',esc(titleOf(c)),'rename',c.id,'修改版本显示名 · '+labelName(c.name))}${icon('edit','edit','修订 '+titleOf(c),c.id)}${icon('respond','chat','评论 '+titleOf(c),c.id)}</div>`
 }
 function difference(r){
@@ -165,7 +166,7 @@ function article(i){
  const comments=b('comment','chat',r.comments.length||'','count',i,'讨论此条目')
  return `<article id="r${i}" data-row="${i}" class="${active?'active':''} ${book?'reading':''}">
  <div class="meta"><span class="serial">${num(doc.joint?Math.floor(i/2)+1:i+1)}</span><span class="key" title="${esc(r.id)}">${esc(story?r.context.split(' · ')[0]:r.id)}</span>
- ${b('tags','tag',esc(r.tags.join(' · ')),'rowTag',i,'编辑条目标签')}<span class="grow"></span>${previewBadge(r)}${badge(r)}${comments}</div>
+ ${b('tags','tag',esc(r.tags.join(' · ')),'rowTag',i,'编辑条目标签')}<span class="grow"></span>${study.row(i)}${previewBadge(r)}${badge(r)}${comments}</div>
  ${(r.codexRecommended||r.codexDoubt||r.opinions?.length)?'<div class="signals summary">'+r.versions.filter(t=>signals(r,t)).map(t=>b('peek','',signals(r,t)+' '+esc(titleOf(t)),'',t.id)).join('')+'</div>':''}
  ${!book||v.source?`<div class="english"><div class="original" dir="auto">${esc(r.en)}</div>${icon('copyEnglish','copy','复制英文原文',i)}</div>`:''}
  ${active&&!book?(diff?difference(r):`<div class="variants">${versionList(r)}</div>`):`<div class="brief"><span class="translated">${esc(c.text)}</span>${book?'':'<span class="grow"></span>'}${book&&r.versions.length>1?b('swap','',esc(titleOf(c))+ic(active&&optionsAt===i?'up':'down',14),'swap',i,'切换候选译文'):''}${active?'':icon('approve','check',(r.approved===c.id?'撤回认可 ':'认可 ')+titleOf(c)+' · '+num(doc.joint?Math.floor(i/2)+1:i+1),i,r.approved===c.id?'accepted':'quick')}</div>`}

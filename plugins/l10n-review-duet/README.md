@@ -1,6 +1,8 @@
-# L10n Review Duet 0.1.1
+# L10n Review Duet 0.1.2
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+For localization, the assistant investigates product behavior and usage, checks original translations and builds a project glossary. Open **Preparation** in the sidebar for research, terminology, original checks and sources. Use **Brief** on a row for its evidence and **Review term** to discuss or decide on a translation. Under **Prompts**, save reusable project guidance by language and key prefix. Copying a prompt never initiates a translation. A resource scan alone supplies no product findings. [Preparation workflow and examples](skills/l10n-review-duet/references/research.md)
 
 **Duet offers a three-way comparison** of one source text and two translations side by side. Edit both translations on the same page, approve each independently and leave notes that apply to both.
 
@@ -16,7 +18,7 @@ Open **Round tasks** in the sidebar and select **Submit round** to seal your com
 
 Use **Submit and stop server** or close the server window. When the service receives the close event, it seals saved comments in user-review/ with a SHA-256 checksum. Your assistant can review and propose tasks offline. Reopen the project to confirm. Closing a browser tab alone leaves the server running. Each start and submission opens a new UTC timestamp file. Discussion only keeps allowTaskExtraction false. A forced stop leaves an unsealed file for manual review. A matching checksum does not prove authorship.
 
-After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. This version requires a new project. Import a separate copy of the manuscript and keep existing projects with their original tool.
+After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. Keep a complete copy of an existing project and its original tool. Try 0.1.2 on a copy. For a new review, start with a separate copy of the source. L10n Review can recover saved decisions from supported legacy single-file projects with `--history`. Check the restored versions and approvals before continuing.
 
 ## Start a review
 

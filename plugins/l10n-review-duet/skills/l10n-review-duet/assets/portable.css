@@ -1,3 +1,6 @@
+.heading:has(.summaryText){height:auto;min-height:110px}
+.heading .title:has(.summaryText){height:auto;padding-block:18px}
+.heading .title .summaryText{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
 #paper{max-width:var(--measure,960px)}
 .translated,.reading .translated,.comparison p,.editor textarea{line-height:var(--leading,1.65)}
 #nav .project strong,.crumb button,#nav .index+span,.title h1,.title .summaryText{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;white-space:nowrap}

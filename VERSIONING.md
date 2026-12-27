@@ -1,5 +1,23 @@
 # L10n-review
 
+## 0.1.2 · 2026-12-27
+
+Both tools keep existing translations separate from first drafts and signed suggestions. Reviewers can inspect research, glossary entries, prior usage and sources for each entry, save scoped prompts and continue a discussion with another assistant. The release includes two optional sample projects.
+
+L10n Review can recover saved decisions from supported legacy single-file projects. Duet tracks each target independently, including a new translation alongside an existing one. Save a complete copy before trying an existing project with this release.
+
+## 0.1.2 Beta 3 · 2026-12-27
+
+Local trial of pre-translation research, scoped glossaries, source comparisons and evidence linked to the reading views in both plugins.
+
+## 0.1.2 Beta 2 · 2026-12-27
+
+Local trial of initial translations without notifications, named reviewer previews and recovery of saved legacy YiYue decisions in a separate project.
+
+## 0.1.2 Beta 1 · 2026-12-26
+
+Local trial of keyed original imports, offline extension, discussion and save recovery. Keep earlier projects with their own tools.
+
 ## 0.1.1 · 2026-12-26
 
 Both plugins support continuous review rounds, separate owner comments, explicit task approval and recovery after interruption. Use a fresh manuscript copy to start a new project. Version 0.1.0 projects remain with 0.1.0.

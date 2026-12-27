@@ -69,7 +69,7 @@ function dyShell(){
  }
  $('dy').innerHTML=`<div class="dy-rail">
  <div class="dy-brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#235d51"/><path d="M8 10Q14 10 18.5 14V31Q14 27 8 27Z" fill="#fff8e9"/><path d="M21.5 14Q26 10 32 10V27Q26 27 21.5 31Z" fill="#a7dac1"/><path d="M21.5 14L27 5V23L21.5 31Z" fill="#e9bb72"/></svg><strong>__REVIEW_BRAND__</strong>${dyBtn('rail','','close','','dy-mobile','收起侧栏')}</div>
- <div id="dyCounts"></div><div id="dyNav"></div><div class="dy-bottom">${dyBtn('help','使用说明','help')}<span>0.1.1</span></div></div>
+ <div id="dyCounts"></div><div id="dyNav"></div><div class="dy-bottom">${dyBtn('help','使用说明','help')}<span>0.1.2</span></div></div>
  <div class="dy-main"><div class="dy-toolbar">${dyBtn('rail','','panel','','','目录与筛选')}<b class="dy-name">${esc(doc.name)}</b><span class="dy-divider"></span><span class="dy-subtitle">三语联审${doc.joint.snapshot?' · 试阅副本':''}</span>
  <div class="grow"></div><label class="dy-find">${ic('search',16)}<input id="dySearch" type="search" autocomplete="off" placeholder="搜索全部译文、键和意见" aria-label="搜索全部条目"><kbd>Ctrl F</kbd></label>
  <div id="dyTools"></div>${dyBtn('export','导出','download','','dy-primary','导出审阅清单')}</div>
@@ -108,7 +108,7 @@ function jointRender(keep=true){
  $('dyCounts').innerHTML=`<div class="dy-label">已认可译文</div>${locale.map((name,i)=>`<div class="dy-num"><b>${esc(name)}</b><div><i style="width:${langs[i]/n*100}%"></i></div><span>${langs[i]} / ${n}</span></div>`).join('')}`
  const filters=[['all','all'],['priority','spark'],['changes','edit'],['todo','open'],['issues','doubt'],['notes','chat'],['read','book'],['done','approved'],['final','doc']]
  const sideButton=(key,sym)=>`<button class="${a.scope===key?'dy-on':''}" data-dy="scope" data-value="${key}">${ic(sym,16)}${dyScopeNames[key]}<span>${c[key]||0}</span></button>`
- $('dyNav').innerHTML=`<div class="dy-label">审阅</div>${filters.filter(([k])=>k!=='priority'||c.priority).map(x=>sideButton(...x)).join('')}
+ $('dyNav').innerHTML=`${study.launch()}<div class="dy-label">审阅</div>${filters.filter(([k])=>k!=='priority'||c.priority).map(x=>sideButton(...x)).join('')}
  <div class="dy-label dy-rule">按章节浏览</div>${doc.sections.map((s,j)=>`<button class="dy-sec ${a.section===s?'dy-on':''}" data-dy="section" data-value="${esc(s)}" title="${esc(s)}"><i>${num(j+1,2)}</i><b>${esc(s)}</b><span>${sections.get(s)||0}</span></button>`).join('')}`
  $('dyNav').scrollTop=railY
  $('dyTools').innerHTML=dyBtn('undo','','undo','','','撤销',!undo.length)+dyBtn('redo','','redo','','','重做',!redo.length)+dyBtn('prefs','','type','','','阅读设置')+dyBtn('night','','','','dy-moon',state.dark?'日间模式':'夜间模式')
@@ -155,7 +155,7 @@ function dyEntry(m,i){
  const tags=[dyRead(m)?dyMark('已阅','ok'):'',dyIssue(m)?dyMark('待讨论','warn'):'',dyLevel(m),dyTag(m),m.extra?dyMark('补改 '+m.extra):'',m.revised?dyMark('修订 '+m.revised):''].join('')
  return `<div class="dy-entry ${selected?'dy-selected':''}" data-index="${i}" id="dyRow${i}">
  <div class="dy-id"><button data-dy="inspect" data-value="${i}" title="定位与证据">${esc(m.code)}</button><span title="${esc(m.key)}">${esc(m.key)}</span>${a.simple?'':`<div class="dy-tags">${tags}</div>`}
- <div class="grow"></div>${dyBtn('mark','','book',i,dyRead(m)?'dy-lit':'',dyRead(m)?'取消已阅':'标为已阅')}${dyBtn('flag','','doubt',i,dyIssue(m)?'dy-flag':'',dyIssue(m)?'关闭共享疑问':'标记共享疑问',!owner())}
+ <div class="grow"></div>${study.row(m.indices[0],true)}${dyBtn('mark','','book',i,dyRead(m)?'dy-lit':'',dyRead(m)?'取消已阅':'标为已阅')}${dyBtn('flag','','doubt',i,dyIssue(m)?'dy-flag':'',dyIssue(m)?'关闭共享疑问':'标记共享疑问',!owner())}
  ${dyBtn('note',notes.length?String(notes.length):'','chat',i,'','讨论该键或记录组内决定')}${dyBtn('inspect','','more',i,'','来源、截图及关联条目')}</div>
  <div class="dy-grid"><div class="dy-en" data-dy="inspect" data-value="${i}" lang="${esc(dyLang(0))}"><span class="dy-lang">${esc(dyNames()[0])}</span>${esc(m.en)||'〔空键保留〕'}</div>${pair.map((r,j)=>dyCell(r,m.indices[j],j,final)).join('')}</div>
  ${!a.simple&&(reason||scenes.length||m.see?.length||m.shots?.length||notes.length)?`<div class="dy-basis">${reason?`<div data-dy="inspect" data-value="${i}">${esc(reason)}</div>`:''}
@@ -395,7 +395,7 @@ function dyClick(e){
   $('dyLanguage').onchange=async e=>{language.value=e.target.value;await language.onchange();e.target.value=language.value}
   return
  case 'size':a.font=i;close();break
- case 'help':dyPopup('__REVIEW_TITLE__ · 0.1.1',`<h3>读一组，分别定稿</h3><p>绿色为相对原译有改动的试读文字，删除线表示原译。点击任一译文可以切换版本、修订、讨论或进入单语页。勾选只认可这一侧。已阅只记录阅读位置和当时的试读版本。</p><h3>查上下文</h3><p>点原文查看依据和截图。点击功能名联查，点返回恢复原位置。点气泡可给当前条目或整个功能组写意见。旗帜单独管理待讨论事项。</p><h3>键盘</h3><p>Ctrl + F 搜索全库　J / K 移动　← / → 翻页　1 / 2 打开两侧版本　Ctrl + Z / Y 撤销和重做　Esc 返回</p><h3>本地审阅</h3><p>保存后再关闭页面和启动窗口。终审清单只列已认可的修改，导出不会更改语言资源。</p>${doc.joint.snapshot?`<h3>本地试阅副本</h3><p>本页进度独立计算。材料来自 ${esc(doc.joint.source)}，不继承原项目的阅读与审定记录，也不与其同步。</p>`:''}<p class="dy-reason">${esc(disk.folder)}</p>`,'help');return
+ case 'help':dyPopup('__REVIEW_TITLE__ · 0.1.2',`<h3>读一组，分别定稿</h3><p>绿色为相对原译有改动的试读文字，删除线表示原译。点击任一译文可以切换版本、修订、讨论或进入单语页。勾选只认可这一侧。已阅只记录阅读位置和当时的试读版本。</p><h3>查上下文</h3><p>点原文查看依据和截图。点击功能名联查，点返回恢复原位置。点气泡可给当前条目或整个功能组写意见。旗帜单独管理待讨论事项。</p><h3>键盘</h3><p>Ctrl + F 搜索全库　J / K 移动　← / → 翻页　1 / 2 打开两侧版本　Ctrl + Z / Y 撤销和重做　Esc 返回</p><h3>本地审阅</h3><p>保存后再关闭页面和启动窗口。终审清单只列已认可的修改，导出不会更改语言资源。</p>${doc.joint.snapshot?`<h3>本地试阅副本</h3><p>本页进度独立计算。材料来自 ${esc(doc.joint.source)}，不继承原项目的阅读与审定记录，也不与其同步。</p>`:''}<p class="dy-reason">${esc(disk.folder)}</p>`,'help');return
  default:return
  }
  jointRender();save()

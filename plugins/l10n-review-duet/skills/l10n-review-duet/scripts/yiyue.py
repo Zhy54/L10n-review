@@ -70,10 +70,13 @@ def prepare(src):
         if cfg.get('sourceSha256')!=hashlib.sha256(src.read_bytes()).hexdigest():
             raise ValueError('输入内容已变。请另存新文件建立新项目，或打开原 .yiyue 文件夹继续审阅。')
         return prepare(target)
-    doc=build(src)
+    return put_new(target,build(src))
+
+
+def put_new(target,doc):
     if len(json.dumps(doc,ensure_ascii=False).encode())>12000000:
         raise ValueError('文档过大，请按完整章节分批')
-    with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         p=Path(tmp)/'review'
         p.mkdir()
         write(p/'project.json',dict(id=doc['id'],sourceSha256=doc['sourceSha256'],reviews='reviews.json',progress='progress.private.json',replies='replies.json'))
@@ -82,7 +85,7 @@ def prepare(src):
         write(p/'progress.private.json',{})
         write(p/'replies.json',dict(id=doc['id'],format='yiyue/reply-1',replies=[]))
         write(p/'appearance.json',DEFAULT)
-        for name in ['ASSISTANT_PROTOCOL.md','protocol.zh-CN.md','preferences.md','replies.md','project.md']:
+        for name in ['ASSISTANT_PROTOCOL.md','protocol.zh-CN.md','preferences.md','replies.md','research.md','project.md']:
             write(p/('README.md' if name=='project.md' else name),(REF/name).read_text(encoding='utf-8'))
         write(p/'AGENTS.md','Read README.md and project.json. Use tasks.py only for confirmed task actions. Never read progress.private.json or approve on behalf of a user. 先读 README.md、protocol.zh-CN.md 和 project.json。不得读取 progress.private.json。按请求用 reply.py 追加回复，用 tasks.py 领取经本人确认的任务。禁止代选和上传。\n')
         write(p/'.gitignore','*\n')
@@ -111,7 +114,7 @@ def arguments(description, default=None, *, paired=False):
 
 
 def main():
-    launch(arguments('L10n Review Duet 0.1.1 | bilingual .yiyue review'))
+    launch(arguments('L10n Review Duet 0.1.2 | bilingual .yiyue review'))
 
 
 def launch(args):
@@ -146,4 +149,4 @@ if __name__=='__main__':
     try:
         main()
     except (ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
-        sys.exit(f'L10n Review Duet 0.1.1 · {exc}')
+        sys.exit(f'L10n Review Duet 0.1.2 · {exc}')

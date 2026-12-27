@@ -8,8 +8,8 @@ Read a translation in context, compare alternatives and leave a decision on the 
 
 | Your material | Download from Releases | Try it |
 |---|---|---|
-| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-0.1.1.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
-| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.1.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.1/l10n-review-duet-0.1.1.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
+| A source text and a translation in any language pair | **L10n Review** · [l10n-review-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-0.1.2.zip) | [English and French](plugins/l10n-review/examples/Fieldnotes.tsv) |
+| One source text and two translations | **L10n Review Duet** · [l10n-review-duet-0.1.2.zip](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/l10n-review-duet-0.1.2.zip) | [Paired review](plugins/l10n-review-duet/examples/Reading.tsv) |
 
 ### L10n Review · Compare alternative translations
 
@@ -27,17 +27,25 @@ Compare Simplified and Traditional Chinese, Spanish as used in Spain and Mexico,
 
 When setting up Duet, the assistant identifies the source and both translation languages, including regional variants. The review page and exported lists share the same labels. For example, use `--columns "fr=French" "es-ES=Spanish (Spain)" "es-MX=Spanish (Mexico)"`. Reopening a project keeps the labels, even if you change the interface language.
 
+## Review terms and sources in context
+
+Open **Preparation** to read the project brief, browse the glossary and check where a recommendation came from. Select **Brief** beside an entry to see the evidence for that key and language. A term warning can reflect spacing, markup or a different sense of the word. Check the sentence before changing the translation.
+
+When an assistant prepares a project, it can keep existing translations as the first version and fill gaps with a separate draft. A second assistant can read the discussion and reply under its own name. Previewing a suggestion leaves approval to you. Save reusable instructions under **Prompts** and copy them to the assistant when needed.
+
+[Download both sample projects](https://github.com/Zhy54/L10n-review/releases/download/v0.1.2/L10n-review-examples-0.1.2.zip) and unzip them alongside the tool you chose. Drag the entire `Leaf.zh-CN.yiyue` folder onto L10n Review’s `Open.cmd` to compare two uses of *Pin*. Open `StoryPad.duiye` with Duet to compare the original Simplified Chinese translation of *Archive*, a suggested change and a first draft in Traditional Chinese. Both examples use fictional products and Chinese review notes.
+
 ## Submit review rounds and confirm tasks
 
 Open **Round tasks** in the sidebar and select **Submit round** to seal your comments and keep reviewing. Ask your assistant to review that round, answer discussion and propose actions. Refresh the panel, edit or combine proposals, select the ones to run and confirm. Ask the assistant to pick up the confirmed tasks. The local server does not run an AI or execute comments.
 
 Use **Submit and stop server** or close the server window. When the service receives the close event, it seals saved comments in user-review/ with a SHA-256 checksum. Your assistant can review and propose tasks offline. Reopen the project to confirm. Closing a browser tab alone leaves the server running. Each start and submission opens a new UTC timestamp file. Discussion only keeps allowTaskExtraction false. A forced stop leaves an unsealed file for manual review. A matching checksum does not prove authorship.
 
-After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. This version requires a new project. Import a separate copy of the manuscript and keep existing projects with their original tool.
+After a restart, verify quarantined comments before restoring them as discussion or adding them to the new round. Unfinished tasks need fresh authorization. Check interrupted work before retrying. Keep a complete copy of an existing project and its original tool. Try 0.1.2 on a copy. For a new review, start with a separate copy of the source. L10n Review can recover saved decisions from supported legacy single-file projects with `--history`. Check the restored versions and approvals before continuing.
 
 ## Install an Agent Skill for Codex
 
-With Git and Node.js 22.20+ installed, run the command for the skill you want from your project folder. Each command installs one skill from the current GitHub source (0.1.1) into `.agents/skills/`. The ZIPs above include the full 0.1.1 plugins, Windows launchers and samples.
+With Git and Node.js 22.20+ installed, run the command for the skill you want from your project folder. Each command installs one skill from the current GitHub source (0.1.2) into `.agents/skills/`. The ZIPs above include the full 0.1.2 plugins, Windows launchers and samples.
 
 **[L10n Review · one translation](https://www.skills.sh/zhy54/l10n-review/l10n-review)**
 

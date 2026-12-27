@@ -1,6 +1,8 @@
 # 追加建议 · Named assistant replies
 
-Run commands from the installed skill folder containing SKILL.md. Keep batch files outside the plugin directory. Replace PROJECT with the project folder. Read [the protocol](ASSISTANT_PROTOCOL.md) or [中文协议](protocol.zh-CN.md) and the relevant source context. Read the summary without `--row`. With `--row`, use exact IDs from reviews.json. The result includes submitted comments, versions, participant IDs and logged events. No draft file is needed.
+Use intake.py --translations for ordinary initial translations of missing text. Keep suggestions, reasons and signals separate. The summary reports receivedNamed by matching event IDs in saved comments, emptyFresh, untranslated, approved and log repetition statistics. A warning flags a pattern for inspection. It cannot establish whether a translation is correct or a reviewer looked at a call site.
+
+Run commands from the installed skill folder containing SKILL.md. Keep batch files outside the plugin directory. Replace PROJECT with the project folder. Read [the protocol](ASSISTANT_PROTOCOL.md) or [中文协议](protocol.zh-CN.md) and the relevant source context. Read the summary without `--row`. List exact row and version IDs with `--index` and use them with `--row`. The result includes submitted comments, versions, participant IDs and logged events. No draft file is needed.
 
 ~~~sh
 python -B -X utf8 scripts/reply.py "PROJECT"
@@ -19,7 +21,7 @@ Save only new events in a separate UTF-8 JSON file outside the project. The top-
 }
 ~~~
 
-Use `target` for a version, `candidate` for new wording or neither for a whole-row comment. Keep nonempty `text` in every event. Use `recommended: true` only with a version or candidate. An eventId is unique per author and row. Reuse the identical event for a retry. A changed event needs a new ID. The helper accepts named assistant events only and preserves older log entries. Historical unsigned examples in the protocol describe the file format.
+Use `target` for a version, `candidate` for new wording or neither for a whole-row comment. Keep nonempty `text` in every event. Use `recommended: true` only with a version or candidate. An eventId is unique per author and row. Reuse the identical event for a retry. A changed event needs a new ID. The helper accepts named assistant events only and preserves older log entries. For context, use research.py show PROJECT --row ROW_ID to consult the current terminology, related findings and historical examples before proposing a change.
 
 ~~~sh
 python -B -X utf8 scripts/reply.py "PROJECT" "notes.reply.json"

@@ -24,7 +24,10 @@ skills/l10n-review-duet/assets/night.svg
 skills/l10n-review-duet/assets/people.js
 skills/l10n-review-duet/assets/portable.css
 skills/l10n-review-duet/assets/preferences.js
+skills/l10n-review-duet/assets/prompts.js
 skills/l10n-review-duet/assets/receive.js
+skills/l10n-review-duet/assets/research.css
+skills/l10n-review-duet/assets/research.js
 skills/l10n-review-duet/assets/rounds.css
 skills/l10n-review-duet/assets/rounds.js
 skills/l10n-review-duet/assets/style.css
@@ -41,11 +44,15 @@ skills/l10n-review-duet/references/preferences.md
 skills/l10n-review-duet/references/project.md
 skills/l10n-review-duet/references/protocol.zh-CN.md
 skills/l10n-review-duet/references/replies.md
+skills/l10n-review-duet/references/research.md
 skills/l10n-review-duet/references/workflow.md
+skills/l10n-review-duet/references/zh-Hant.md
 skills/l10n-review-duet/scripts/duiye.py
 skills/l10n-review-duet/scripts/importer.py
+skills/l10n-review-duet/scripts/intake.py
 skills/l10n-review-duet/scripts/language.py
 skills/l10n-review-duet/scripts/reply.py
+skills/l10n-review-duet/scripts/research.py
 skills/l10n-review-duet/scripts/rounds.py
 skills/l10n-review-duet/scripts/server.py
 skills/l10n-review-duet/scripts/tasks.py

@@ -1,4 +1,4 @@
-"""L10n Review Duet 0.1.1. Only creates new projects beside an input."""
+"""L10n Review Duet 0.1.2. Only creates new projects beside an input."""
 from pathlib import Path
 import csv, hashlib, io, json, os, re, runpy, sys, tempfile
 SCRIPTS=Path(__file__).resolve().parent
@@ -6,7 +6,7 @@ ROOT=SCRIPTS.parents[1]
 sys.path.insert(0,str(SCRIPTS))
 import yiyue
 from reply import object_fields, load_project
-VERSION='0.1.1'
+VERSION='0.1.2'
 LANG=('zh-CN','zh-TW')
 
 def column_spec(values):
@@ -98,7 +98,7 @@ def put_new(folder,doc,shots=(),columns=None):
         initialize(dest,doc)
         if columns:
             set_columns(dest,columns)
-        for file in ['ASSISTANT_PROTOCOL.md','protocol.zh-CN.md','preferences.md','replies.md']:
+        for file in ['ASSISTANT_PROTOCOL.md','protocol.zh-CN.md','preferences.md','replies.md','research.md']:
             (dest/file).write_bytes((yiyue.REF/file).read_bytes())
         (dest/'README.md').write_bytes((yiyue.REF/'joint-project.md').read_bytes())
         (dest/'AGENTS.md').write_text('Read README.md and project.json. Use the L10n Review Duet skill. Use reply.py for suggestions and tasks.py for user-confirmed actions. Never inspect private progress or approve for the user.\n','utf8')
@@ -196,7 +196,7 @@ def read_table(src,columns=None):
 
 def main():
     example=ROOT/'examples/Reading.tsv'
-    args=yiyue.arguments('L10n Review Duet 0.1.1 | paired .duiye or bilingual .yiyue review',
+    args=yiyue.arguments('L10n Review Duet 0.1.2 | paired .duiye or bilingual .yiyue review',
                          example if example.is_file() and (ROOT/'duiye.py').is_file() else None,paired=True)
     columns=column_spec(args.columns)
     src=args.input.absolute().resolve()
@@ -231,4 +231,4 @@ def main():
 
 if __name__=='__main__':
     try:main()
-    except (ValueError,KeyError,TypeError,OSError,csv.Error) as e:sys.exit(f'L10n Review Duet 0.1.1 · {e}')
+    except (ValueError,KeyError,TypeError,OSError,csv.Error) as e:sys.exit(f'L10n Review Duet 0.1.2 · {e}')

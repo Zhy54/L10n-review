@@ -69,7 +69,8 @@ function popup(title,body){
 function uuid(){return crypto.randomUUID()}
 function choose(k){
  let r=rows[v.pos]
- if(!candidate(r,k)||previewId(r)===k)return
+ if(!candidate(r,k))return
+ if(previewId(r)===k&&v.manualPreviews?.['row:'+r.id])return
  mutate(()=>selectPreview(r,k),r.approved&&r.approved!==k?'已切换试读，原认可仍保留':'')
 }
 function saveRevision(approve){
@@ -115,7 +116,7 @@ function help(){
 }
 function act(a,k='',idx){
  const i=idx??v.pos,r=rows[i]
- if(doc.joint&&['approve','approveVersion'].includes(a)&&!candidate(r,a==='approve'?previewId(r):k)?.text.trim()){toast('空译文不能认可');return}
+ if(['approve','approveVersion'].includes(a)&&!candidate(r,a==='approve'?previewId(r):k)?.text.trim()){toast('空译文不能认可');return}
  if(!owner()&&['approve','approveVersion','saveApprove'].includes(a)){toast('仅本人可认可');return}
  if(peopleAction(a,k)||termAction(a,k))return
  switch(a){

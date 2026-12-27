@@ -1,5 +1,6 @@
 """Inspect public records or check and append a named assistant batch. Standard library only."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -173,13 +174,28 @@ def append(path, before, log, pending):
         lock.unlink(missing_ok=True)
 
 
+def diagnostics(events):
+    counts = Counter(' '.join(x['text'].split()) for x in events)
+    repeated = max(counts.values(),default=0)
+    recommended = sum(x.get('recommended') is True for x in events)
+    warnings = []
+    if repeated >= 3:
+        warnings.append('Repeated reasons. Check for boilerplate and import routine new translations with --translations.')
+    if len(events) >= 3 and recommended == len(events):
+        warnings.append('Every event recommends a version. Check that each recommendation is deliberate.')
+    return dict(distinctReasons=len(counts),maxIdentical=repeated,recommended=recommended,warnings=warnings)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('project', type=Path)
     ap.add_argument('batch', type=Path, nargs='?', help='New events only, as a UTF-8 yiyue/reply-1 object')
+    ap.add_argument('--index', action='store_true', help='List exact row IDs, version IDs and saved approvals')
     ap.add_argument('--row', action='append', help='Inspect an exact row ID. Repeat for multiple rows.')
     ap.add_argument('--apply', action='store_true', help='Append after validation. Default is read-only.')
     args = ap.parse_args()
+    if args.index and (args.row or args.batch or args.apply):
+        ap.error('Use --index alone with the project directory')
     if (args.apply and not args.batch) or (args.row and args.batch):
         ap.error('Use --row for inspection or BATCH [--apply] for replies')
     folder = args.project.absolute().resolve()
@@ -194,14 +210,30 @@ def main():
         envelope(batch, doc['id'])
         require(batch['replies'] and set(batch) == {'id', 'format', 'replies'}, 'Use id, format and nonempty replies')
         pending = additions(doc, rows, log, batch)
+        result['batch'] = diagnostics(batch['replies'])
         if args.apply and pending:
             append(path, before, log, pending)
         result.update(new=len(pending), appended=len(pending) if args.apply else 0,
                       mode='log only' if args.apply else 'check only')
+    elif args.index:
+        result['index'] = [dict(id=k, versions=[v['id'] for v in row['versions']],
+                                approved=row.get('approved')) for k,row in rows.items()]
+        if 'joint' in doc:
+            result['columns'] = parse(public_file(folder,'project.json').read_bytes()).get('columns')
+            for pair in doc['joint']['entries']:
+                for side,i in enumerate(pair['indices'],1):
+                    result['index'][i].update(key=pair['key'],side=side)
     elif args.row:
         result.update(records=[rows[k] for k in args.row], participants=doc.get('participants', []),
                       events=[x for x in log['replies'] if x['id'] in args.row])
     else:
+        result['log'] = diagnostics(log['replies'])
+        result['approved'] = sum(bool(r.get('approved')) for r in rows.values())
+        result['untranslated'] = sum(not any(string(t['text']) for t in r['versions']) for r in rows.values())
+        result['emptyFresh'] = sum(bool(r.get('fresh')) and not r['comments'] for r in rows.values())
+        received = {(r['id'],c.get('authorId'),c.get('eventId')) for r in rows.values() for c in r['comments']}
+        result['receivedNamed'] = sum((x['id'],x.get('authorId') or x.get('author',{}).get('id'),
+                                       'id:'+x['eventId']) in received for x in log['replies'] if x.get('eventId'))
         result.update(sections=len(doc['sections']), first=doc['rows'][0]['id'], last=doc['rows'][-1]['id'])
     print(json.dumps(result, ensure_ascii=False))
 

@@ -21,7 +21,10 @@ skills/l10n-review/assets/night.svg
 skills/l10n-review/assets/people.js
 skills/l10n-review/assets/portable.css
 skills/l10n-review/assets/preferences.js
+skills/l10n-review/assets/prompts.js
 skills/l10n-review/assets/receive.js
+skills/l10n-review/assets/research.css
+skills/l10n-review/assets/research.js
 skills/l10n-review/assets/rounds.css
 skills/l10n-review/assets/rounds.js
 skills/l10n-review/assets/style.css
@@ -36,10 +39,15 @@ skills/l10n-review/references/preferences.md
 skills/l10n-review/references/project.md
 skills/l10n-review/references/protocol.zh-CN.md
 skills/l10n-review/references/replies.md
+skills/l10n-review/references/research.md
 skills/l10n-review/references/workflow.md
+skills/l10n-review/references/zh-Hant.md
+skills/l10n-review/scripts/history.py
 skills/l10n-review/scripts/importer.py
+skills/l10n-review/scripts/intake.py
 skills/l10n-review/scripts/language.py
 skills/l10n-review/scripts/reply.py
+skills/l10n-review/scripts/research.py
 skills/l10n-review/scripts/rounds.py
 skills/l10n-review/scripts/server.py
 skills/l10n-review/scripts/tasks.py

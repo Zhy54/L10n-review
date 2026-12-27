@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "l10n-review-duet",
-  "version": "0.1.1",
-  "description": "逐条对照原文和两种译文，按实际语言或地区设置列名。分别修订和认可两侧译文，导出带有对应列名的审阅清单。需要本机 Python 3.10 或更高版本和浏览器。",
+  "version": "0.1.2",
+  "description": "支持译前调研、项目术语库和逐条查看依据。逐条对照原文和两种译文，按实际语言或地区设置列名。分别修订和认可两侧译文，导出带有对应列名的审阅清单。需要本机 Python 3.10 或更高版本和浏览器。",
   "keywords": [
     "localization",
     "translation",
@@ -14,14 +14,14 @@
       "interface": {
         "displayName": "L10n-对页 · L10n Review Duet",
         "shortDescription": "并排对照一份原文，同时编辑两种译文",
-        "longDescription": "逐条对照原文和两种译文，按实际语言或地区设置列名。分别修订和认可两侧译文，导出带有对应列名的审阅清单。需要本机 Python 3.10 或更高版本和浏览器。",
+        "longDescription": "支持译前调研、项目术语库和逐条查看依据。逐条对照原文和两种译文，按实际语言或地区设置列名。分别修订和认可两侧译文，导出带有对应列名的审阅清单。需要本机 Python 3.10 或更高版本和浏览器。",
         "category": "Productivity",
         "capabilities": [
           "Read",
           "Write"
         ],
         "defaultPrompt": [
-          "用对页打开这份三语表，按实际语言设置三列名称。",
+          "帮我本地化这款软件，调查产品和文风，整理术语与旧译疑点，用对页联审两个目标语言。",
           "核对两种译文的占位符，只给漏译的一侧追加候选和理由。"
         ],
         "brandColor": "#235D51",

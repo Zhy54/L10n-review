@@ -1,6 +1,12 @@
 # 三语联审 · Paired import
 
-Use `key`, `source`, `target1` and `target2` for a new conversion. Headers matching all three distinct language tags or all three display names are also accepted with `--columns`. Preserve source order and key context.
+For new translations use intake.py --translations as shown in SKILL.md. Reserve reply.py for specific feedback. Both target1 and target2 are originals. A column title cannot change this. Example legacy input with no existing Taiwanese translation follows. The internal suffixes @zh-CN and @zh-TW identify slots 1 and 2 regardless of display labels.
+
+~~~json
+[{"key":"ok","source":"OK","target1":"确定","target2":"","newtw":"確定","why":"台湾繁中按钮与同组用语一致。"}]
+~~~
+
+Legacy tables use `key`, `source`, `target1` and `target2`. Headers matching all three distinct language tags or all three display names are also accepted with `--columns`. Preserve source order and key context.
 
 ~~~sh
 python -B -X utf8 scripts/duiye.py "INPUT" --prepare --lang zh-CN --columns "fr=法语" "es-ES=西班牙语（西班牙）" "es-MX=西班牙语（墨西哥）"

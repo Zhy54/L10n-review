@@ -1,24 +1,30 @@
 // The owner keeps the original decision fields. Unattributed v1 signals live in their own lane.
 const OWNER='owner', LEGACY='legacy', ME='\u6211'
-// Only an explicit project opt-in follows the legacy Codex lane. The saved
-// selection is still the fallback, and the approved ID always stands alone.
+// A stored human choice takes priority over every assistant.
 function followsCodex(){
  return linked&&disk.config.followCodexRecommendation===true
 }
 function previewId(r){
- const id=r.codexRecommended
- if(!id||!followsCodex()||!r.versions.some(t=>t.id===id))return r.selected
- const pin=v.manualPreviews?.['row:'+r.id]
- return pin?.against===id&&pin.choice===r.selected?r.selected:id
+ if(r.approved||r.historyIds||v.manualPreviews?.['row:'+r.id])return r.selected
+ const first=r.versions[0]
+ if(r.selected!==first.id&&r.selected!==r.initialTranslation)return r.selected
+ const picks=new Set()
+ for(const m of r.opinions||[]){
+  if(m.codexRecommended&&person(m.authorId)?.type==='assistant')picks.add(m.codexRecommended)
+ }
+ if(followsCodex()&&r.codexRecommended)picks.add(r.codexRecommended)
+ const valid=r.versions.filter(t=>t.text.trim()&&picks.has(t.id))
+ if(valid.length===1)return valid[0].id
+ if(!first.text.trim()&&r.selected===first.id){
+  const available=r.versions.filter(t=>t.text.trim())
+  if(available.length===1)return available[0].id
+ }
+ return r.selected
 }
 function selectPreview(r,id){
  r.selected=id
- if(!followsCodex())return
- const key='row:'+r.id
- if(r.codexRecommended&&id!==r.codexRecommended){
-  const pins=v.manualPreviews??={}
-  pins[key]={choice:id,against:r.codexRecommended}
- }else if(v.manualPreviews)delete v.manualPreviews[key]
+ const pins=v.manualPreviews??={}
+ pins['row:'+r.id]={choice:id}
 }
 function approvePreview(r){
  const id=previewId(r),undoApproval=r.approved===id
@@ -28,23 +34,10 @@ function approvePreview(r){
  },undoApproval?'已撤回认可':'已认可 '+titleOf(candidate(r,id)))
 }
 function previewBadge(r){
- if(!r.codexRecommended||!followsCodex())return ''
- const c=candidate(r)
- if(!c||!candidate(r,r.codexRecommended))return ''
- return '<small class="badge violet previewBadge">'+ '当前试读'+' '+esc(titleOf(c))+'</small>'
+ if(previewId(r)===r.selected)return ''
+ return '<small class="badge violet previewBadge">'+'当前试读'+' '+esc(titleOf(candidate(r)))+'</small>'
 }
 
-// The v1 log is replayed as a whole. An appended, distinct recommendation
-// can reaffirm a target. Polling, a duplicate event or another author cannot.
-function newCodexPicks(){
- if(!v.manualPreviews||!followsCodex()||!seen)return null
- let old
- try{old=JSON.parse(seen.slice(seen.indexOf(':')+1))}catch{return null}
- if(!Array.isArray(old.replies))return null
- const signature=x=>JSON.stringify([x.id,x.eventId||null,x.candidate||x.target,x.text])
- const known=new Set(old.replies.filter(x=>x.recommended===true&&!x.authorId&&!x.author&&(!x.by||x.by==='Codex')).map(signature))
- return x=>!known.has(signature(x))
-}
 const now=()=>new Date().toISOString()
 const actor=()=>v.actorId||OWNER
 const owner=()=>actor()===OWNER

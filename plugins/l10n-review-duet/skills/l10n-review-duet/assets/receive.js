@@ -37,7 +37,7 @@ function receive(data){
  mutate(()=>{
   if(known.size>people().length)doc.participants=[...known.values()]
   let count=0,changed=0
-  const marks=new Map(),isNewPick=newCodexPicks()
+  const marks=new Map()
   for(const {r,x,id,name} of updates){
    const named=id!==LEGACY
    // A named event is immutable. Without an event id include the signal payload in its key.
@@ -61,7 +61,6 @@ function receive(data){
     if(x.withdrawDoubt&&m.codexDoubt===x.withdrawDoubt){m.codexDoubt=null;m.codexDoubtAlternative=null}
     if(x.recommended===true){
      m.codexRecommended=target
-     if(!named&&isNewPick?.(x))delete v.manualPreviews['row:'+r.id]
     }
     if(x.doubtTarget){
      m.codexDoubt=x.doubtTarget
@@ -75,12 +74,11 @@ function receive(data){
     const note={by:x.by||authorName(id),text:x.text,target}
     if(named)Object.assign(note,{authorId:id,eventId,at:x.at||now()})
     else if(x.at)note.at=x.at
-    if(x.term)addTermReply(x,id,eventId)
+    if(x.term){addTermReply(x,id,eventId);study.invalidate()}
     r.comments.push(note);r.fresh=true;count++
    }
   }
   for(const [dest,{r,m}] of marks){
-   if(dest===r&&v.manualPreviews&&m.codexRecommended!==r.codexRecommended)delete v.manualPreviews['row:'+r.id]
    // Reconstructing old signals from already-read comments must not reset reading progress.
    if(['codexRecommended','codexDoubt'].some(k=>(dest[k]??null)!==(m[k]??null)))changed++
    for(const k of Object.keys(m))if(m[k]!==undefined)dest[k]=m[k]

@@ -60,7 +60,13 @@ def identity(doc):
             for j,lang in enumerate(('zh-CN','zh-TW')):
                 row=doc['rows'][2*i+j]
                 if row['language']!=lang or row['id']!=k['uid']+'@'+lang or row['en']!=k['en']:raise ValueError('配对不匹配')
-    return [(r['id'],r['en']) for r in doc['rows']]
+    result=[]
+    for row in doc['rows']:
+        if not row.get('versions'):
+            raise ValueError('Missing original version')
+        base=row['versions'][0]
+        result.append((row['id'],(row['en'],base['id'],base['text'],base.get('kind'))))
+    return result
 
 import rounds
 session=rounds.Session(folder)
@@ -68,7 +74,8 @@ def current():
     return encode(rounds.compose(folder,session.active))
 initial=json.loads(current())
 source=identity(initial)
-term_sources={}
+import research
+brief=research.ui_data(folder,initial)
 del initial
 if len({k for k,_ in source})!=len(source):
     raise ValueError('条目标识重复')
@@ -90,11 +97,13 @@ def build_assets(locale):
     code='\n'.join(asset(n+'.js') for n in ('icons','tags','sync','preferences','view','actions','people','terms','receive','exchange'))
     page,code=translate(app.parent/'assets',locale,page,code)
     if config.get('format')=='duiye/1':
+        page=page.replace('<div id="app">','<div id="app" style="display:none">')
         style+='\n'+asset('joint.css')
         from language import paired_ui
         code=paired_ui(app.parent/'assets',locale,asset('joint.js'))+'\n'+code
     code+='\n'+asset('rounds.js')
-    style+=asset('rounds.css')
+    code=asset('prompts.js')+'\n'+asset('research.js')+'\n'+code
+    style+=asset('rounds.css')+'\n'+asset('research.css')
     # Only static, translated templates go into the bundle. Project data comes from /state.
     head,body=page.split('<body>',1)
     template,script=body.split('<script>',1)
@@ -109,6 +118,12 @@ def build_assets(locale):
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
+    def handle(self):
+        try:
+            super().handle()
+        except ConnectionError:
+            # A closed or reloaded tab may discard an idle connection or a response.
+            self.close_connection=True
     def send(self,code,obj,mime=None):
         data=obj if isinstance(obj,bytes) else encode(obj)
         self.send_response(code)
@@ -118,8 +133,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('X-Frame-Options','DENY')
         self.send_header('Content-Security-Policy',"default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except ConnectionError:
+            # A lost response must not turn a completed save into a second HTTP reply.
+            self.close_connection=True
     def do_GET(self):
         with guard:self.get_locked()
     def get_locked(self):
@@ -141,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError,OSError,KeyError,TypeError):return self.send(422,{})
         if self.path=='/'+token+'/state':
             raw, ui = current(), progress.read_bytes()
-            return self.send(200,dict(doc=json.loads(raw),ui=json.loads(ui),rev=revision(raw,ui),folder=str(folder),config=config,termSources=term_sources))
+            return self.send(200,dict(doc=json.loads(raw),ui=json.loads(ui),rev=revision(raw,ui),folder=str(folder),config=config,research=brief))
         if self.path=='/'+token+'/replies':
             try: data=read(replies)
             except (ValueError,OSError):return self.send(422,{})
@@ -188,7 +207,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(data.get('ui'),dict):raise ValueError()
                 put(progress,data['ui'])
                 return self.send(200,dict(rev=revision(raw,encode(data['ui']))))
-            if identity(data['doc'])!=source:raise ValueError()
+            if identity(data['doc'])!=source:return self.send(422,{})
             changed = data['doc']!=json.loads(raw)
             if changed:session.save(data['doc'])
             put(progress,data['ui'])
